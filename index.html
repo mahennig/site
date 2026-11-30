@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'inline-speculation-rules'; style-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'inline-speculation-rules' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; base-uri 'self'; form-action 'none'">
   <title>Markus Hennig — Software Architect &amp; Cybersecurity Expert</title>
   <meta name="description" content="Markus Hennig is a software architect and cybersecurity expert writing about application security, supply chain attacks and security automation.">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -144,14 +144,6 @@
               <span class="project-cta mono">View on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></span>
             </a>
           </li>
-          <li class="project project-next reveal">
-            <div class="project-link">
-              <span class="project-path mono">~/mahennig/<strong>next</strong><span class="cursor" aria-hidden="true"></span></span>
-              <span class="project-title">Open-source security tooling</span>
-              <span class="project-desc">Small, practical security projects: threat modeling, supply chain checks, secure Quarkus defaults. In the works.</span>
-              <span class="project-tags mono"><span>Security</span><span>Quarkus</span><span>Soon</span></span>
-            </div>
-          </li>
         </ul>
         <p class="section-foot"><a class="link-arrow" href="https://github.com/mahennig" target="_blank" rel="noopener noreferrer">All repositories <span aria-hidden="true">↗</span></a></p>
       </div>
@@ -168,6 +160,7 @@
         <a class="post-link" href="blog/optimjack-third-party-script-is-your-code/">
           <time class="post-date mono" datetime="2026-11-28">28 Nov 2026</time>
           <span class="post-title">OPTIMJACK: that third-party script is your code now.</span>
+          <span class="post-teaser">Attackers wrote malware into Optimizely-hosted scripts. Why vendor scripts are your code, and why SRI does not save you.</span>
           <span class="post-meta mono">Cybersecurity · 5 min</span>
         </a>
       </li>
@@ -175,6 +168,7 @@
         <a class="post-link" href="blog/automate-the-response-not-the-alert/">
           <time class="post-date mono" datetime="2026-11-27">27 Nov 2026</time>
           <span class="post-title">Automate the response, not the alert.</span>
+          <span class="post-teaser">Most security automation is a fast way to open a ticket. Four patterns that close the gap between alert and fix.</span>
           <span class="post-meta mono">Cybersecurity · 7 min</span>
         </a>
       </li>
@@ -182,6 +176,7 @@
         <a class="post-link" href="blog/ai-compressed-the-clock-october-2026/">
           <time class="post-date mono" datetime="2026-11-27">27 Nov 2026</time>
           <span class="post-title">October 2026: AI didn’t change the attacks. It changed the clock.</span>
+          <span class="post-teaser">AI-found bugs, a poisoned AI library and autonomous attack agents: what changed, and what did not.</span>
           <span class="post-meta mono">Cybersecurity · 5 min</span>
         </a>
       </li>
@@ -193,7 +188,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>© <span data-year>2026</span> Markus Hennig <span class="footer-note mono">· 0 cookies · 0 trackers · 1 human</span></p>
+      <p>© <span data-year>2026</span> Markus Hennig <span class="footer-note mono">· 0 cookies · anonymous analytics · 1 human</span></p>
       <ul class="footer-links">
         <li><a href="https://github.com/mahennig" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/markus-hennig-80b301139" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
