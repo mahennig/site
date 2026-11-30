@@ -125,6 +125,7 @@ p { text-wrap: pretty; }
 
 .logo {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: .65rem;
   font-family: var(--font-serif);
@@ -907,7 +908,8 @@ a.project-link:hover::before { transform: scaleX(1); }
 @media (max-width: 380px) {
   .site-header { gap: .5rem; padding-inline: .75rem; }
   .nav { gap: 0; }
-  .nav a { padding-inline: .4rem; }
+  .nav a { padding-inline: .25rem; font-size: .8125rem; }
+  .kbd-btn { padding-inline: .5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
