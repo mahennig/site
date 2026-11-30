@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'inline-speculation-rules'; style-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'inline-speculation-rules' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; base-uri 'self'; form-action 'none'">
   <title>OPTIMJACK: that third-party script is your code now — Markus Hennig</title>
   <meta name="description" content="In November 2026 attackers wrote malware into Optimizely-hosted scripts and 178 organizations served it. Why vendor scripts are your code, why SRI does not save you, and what I would change.">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -30,7 +30,7 @@
   <link rel="icon" href="../../favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <link rel="stylesheet" href="../../assets/css/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://markushennig.com/blog/optimjack-third-party-script-is-your-code/#post", "mainEntityOfPage": "https://markushennig.com/blog/optimjack-third-party-script-is-your-code/", "headline": "OPTIMJACK: that third-party script is your code now.", "description": "In November 2026 attackers wrote malware into Optimizely-hosted scripts and 178 organizations served it. Why vendor scripts are your code, why SRI does not save you, and what I would change.", "datePublished": "2026-11-28T12:00:00Z", "dateModified": "2026-11-28T12:00:00Z", "inLanguage": "en", "articleSection": "Cybersecurity", "keywords": ["cybersecurity", "supply chain security", "OPTIMJACK", "Optimizely", "Content Security Policy", "Subresource Integrity", "software architecture"], "image": "https://markushennig.com/assets/img/og/optimjack-third-party-script-is-your-code.png", "author": {"@id": "https://markushennig.com/#me"}, "publisher": {"@id": "https://markushennig.com/#me"}, "isPartOf": {"@id": "https://markushennig.com/blog/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://markushennig.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://markushennig.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "OPTIMJACK: that third-party script is your code now"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://markushennig.com/blog/optimjack-third-party-script-is-your-code/#post", "mainEntityOfPage": "https://markushennig.com/blog/optimjack-third-party-script-is-your-code/", "headline": "OPTIMJACK: that third-party script is your code now.", "description": "In November 2026 attackers wrote malware into Optimizely-hosted scripts and 178 organizations served it. Why vendor scripts are your code, why SRI does not save you, and what I would change.", "datePublished": "2026-11-28T12:00:00Z", "dateModified": "2026-11-30T12:00:00Z", "inLanguage": "en", "articleSection": "Cybersecurity", "keywords": ["cybersecurity", "supply chain security", "OPTIMJACK", "Optimizely", "Content Security Policy", "Subresource Integrity", "software architecture"], "image": "https://markushennig.com/assets/img/og/optimjack-third-party-script-is-your-code.png", "author": {"@id": "https://markushennig.com/#me"}, "publisher": {"@id": "https://markushennig.com/#me"}, "isPartOf": {"@id": "https://markushennig.com/blog/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://markushennig.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://markushennig.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "OPTIMJACK: that third-party script is your code now"}]}]}</script>
   <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
   <script src="../../assets/js/theme.js"></script>
   <script src="../../assets/js/main.js" defer></script>
@@ -75,7 +75,7 @@
         <h2>What happened</h2>
         <p>According to <a href="https://unit42.paloaltonetworks.com/optimjack-supply-chain-attack/" target="_blank" rel="noopener noreferrer">Palo Alto Networks Unit 42</a>, an attacker exploited a vulnerability in Optimizely’s Web Experimentation platform on 16 November and injected JavaScript into customer accounts. The code sat in the “Project JavaScript” field and was served from Optimizely’s legitimate CDN under Optimizely’s own certificate. <a href="https://www.theregister.com/cyber-crime/2026/11/17/optimizely-hack-turns-worlds-biggest-websites-into-malware-dispensers/5310448" target="_blank" rel="noopener noreferrer">The Register</a> reports that Optimizely put the flaw in its sign-up process. <a href="https://www.stepsecurity.io/blog/optimjack-optimizely-hosted-scripts-crypto-clipper-card-skimmer" target="_blank" rel="noopener noreferrer">StepSecurity</a> relays a later Optimizely statement: the attacker abused the account sign-up flow to impersonate users on targeted customer accounts. Optimizely has not explained how the impersonation worked.</p>
 
-        <p>The count of 178 comes from Scott Helme of Report URI, who identified the scripts and named the incident OPTIMJACK. Unit 42 and The Register both say “at least”, and The Register adds that only a subset of snippets was examined. Per StepSecurity’s write-up of Helme’s data, the list is heavy on banks and financial firms, plus media, retail and airlines.</p>
+        <p>The count of 178 comes from Scott Helme of <a href="https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/" target="_blank" rel="noopener noreferrer">Report URI</a>, who identified the scripts and named the incident OPTIMJACK. Unit 42 and The Register both say “at least”, and The Register adds that only a subset of snippets was examined. Per StepSecurity’s write-up of Helme’s data, the list is heavy on banks and financial firms, plus media, retail and airlines.</p>
 
         <p>The payload, as analyzed by StepSecurity, did two things. It swapped wallet addresses in the clipboard for the attacker’s, and it captured card number, expiry and CVV from checkout forms. Unit 42 adds that the code also attempted to deliver iOS exploit kits. How many devices that reached is unknown. The money side is also fuzzy: Helme traced around $7,000 to attacker wallets by Monday, while StepSecurity cites a lower figure of roughly $2,300 from another analyst. The reputational damage is harder to count in dollars.</p>
 
@@ -94,7 +94,7 @@
         <h2>My take</h2>
         <p>An A/B test runs on the page it is testing, with the page’s privileges. In this case the winning variant was “steal the card”, and the uplift was, sadly, statistically significant. Behind the cheap joke sits an architectural point: every script you load from another origin runs with the full authority of your origin. Your threat model has to include that vendor’s tenant isolation, sign-up flow and account hygiene, because you have outsourced the integrity of your checkout to them. Unit 42 states the goal well: a compromised vendor script should never be able to touch sensitive user inputs.</p>
 
-        <p>For comparison, this site’s CSP is <code>script-src 'self'</code>, and it has no marketing department. I am aware that this is an unfair comparison.</p>
+        <p>For comparison, this site’s <code>script-src</code> allows its own origin and one third-party script, Cloudflare’s analytics beacon, and it has no marketing department. I am aware that this is an unfair comparison.</p>
 
         <h2>What I would change on Monday</h2>
         <p>These are my recommendations, built on the sources’ mitigation advice.</p>
@@ -131,7 +131,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>© <span data-year>2026</span> Markus Hennig <span class="footer-note mono">· 0 cookies · 0 trackers · 1 human</span></p>
+      <p>© <span data-year>2026</span> Markus Hennig <span class="footer-note mono">· 0 cookies · anonymous analytics · 1 human</span></p>
       <ul class="footer-links">
         <li><a href="https://github.com/mahennig" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/markus-hennig-80b301139" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>

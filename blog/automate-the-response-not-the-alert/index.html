@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'inline-speculation-rules'; style-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'inline-speculation-rules' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; base-uri 'self'; form-action 'none'">
   <title>Automate the response, not the alert — Markus Hennig</title>
   <meta name="description" content="Most security automation is a fast way to open a ticket. Four patterns that close the gap between alert and fix: revoke leaked secrets, auto-merge patches, pre-built kill switches and SBOM queries. Plus how to keep the bot from becoming the breach.">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -169,7 +169,7 @@ jobs:
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>© <span data-year>2026</span> Markus Hennig <span class="footer-note mono">· 0 cookies · 0 trackers · 1 human</span></p>
+      <p>© <span data-year>2026</span> Markus Hennig <span class="footer-note mono">· 0 cookies · anonymous analytics · 1 human</span></p>
       <ul class="footer-links">
         <li><a href="https://github.com/mahennig" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/markus-hennig-80b301139" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
