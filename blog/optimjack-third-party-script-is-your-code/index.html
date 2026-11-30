@@ -69,6 +69,10 @@
         </p>
       </header>
 
+      <figure class="cover">
+        <img src="../../assets/img/posts/optimjack-third-party-script-is-your-code/cover.webp" alt="A website wireframe in which one content box is replaced by a highlighted script tag" width="1200" height="800" decoding="async">
+      </figure>
+
       <div class="prose">
         <p>Between 16 and 17 November 2026, at least 178 organizations served a crypto clipper and a card skimmer from their own websites. None of them had a compromised build server or a poisoned npm package. They had one line of JavaScript pointing at a CDN they trusted. My take: treat that line as remote code execution that you have contractually delegated.</p>
 
@@ -82,6 +86,34 @@
         <h2>The timeline, and whose numbers they are</h2>
         <p>Per Helme’s timeline as relayed by StepSecurity, the first injected code appeared in the early hours of 16 November, and the last infected files were cleaned up that evening. Unit 42 says Optimizely patched the flaw and removed the injected code early on 17 November. These do not conflict as much as they look: one describes visible scripts, the other the vendor’s closing of the hole. Optimizely’s own claims, again via StepSecurity, are that it closed the vulnerability within three hours of detecting it, that this was not a credentials breach, and that fewer than 5% of customers were affected. Those are vendor statements. No root-cause analysis has been published as of today, according to StepSecurity.</p>
 
+        <figure class="figure" id="fig-opt-timeline">
+          <div class="figure-scroll" tabindex="0" role="region" aria-label="OPTIMJACK timeline, scrollable">
+    <svg class="fig" viewBox="0 0 600 196" role="img" aria-labelledby="fig-opt-t fig-opt-d">
+      <title id="fig-opt-t">OPTIMJACK timeline, 16 to 17 November 2026</title>
+      <desc id="fig-opt-d">First injected code appeared in the early hours of 16 November. The last infected files were cleaned up that evening. Optimizely’s flaw was patched and the injected code removed early on 17 November.</desc>
+      <line class="fig-axis" x1="60" y1="110" x2="540" y2="110"/>
+      <rect class="fig-node-hot" x="60" y="106" width="340" height="8" rx="4"/>
+      <text class="fig-muted fig-sm" x="230" y="96" text-anchor="middle">infected scripts served</text>
+      <line class="fig-leader" x1="60" y1="78" x2="60" y2="103"/>
+      <line class="fig-leader" x1="400" y1="117" x2="400" y2="134"/>
+      <line class="fig-leader" x1="540" y1="78" x2="540" y2="103"/>
+      <circle class="fig-node" cx="60" cy="110" r="7"/>
+      <circle class="fig-node" cx="400" cy="110" r="7"/>
+      <circle class="fig-node-hot" cx="540" cy="110" r="7"/>
+      <text class="fig-strong" x="60" y="28">16 Nov, early hours</text>
+      <text x="60" y="48">First injected code</text>
+      <text class="fig-muted" x="60" y="68">Helme, Report URI</text>
+      <text class="fig-strong" x="400" y="152" text-anchor="middle">16 Nov, evening</text>
+      <text x="400" y="172" text-anchor="middle">Last infected files cleaned up</text>
+      <text class="fig-muted" x="400" y="192" text-anchor="middle">Helme, Report URI</text>
+      <text class="fig-strong" x="540" y="28" text-anchor="end">17 Nov, early</text>
+      <text x="540" y="48" text-anchor="end">Flaw patched, code removed</text>
+      <text class="fig-muted" x="540" y="68" text-anchor="end">Unit 42</text>
+    </svg>
+          </div>
+          <figcaption>OPTIMJACK as reported by Scott Helme (Report URI, relayed by StepSecurity) and Palo Alto Networks Unit 42. The sources give “early hours”, “evening” and “early”, so the positions are approximate. The accent bar marks the window in which infected scripts were served.</figcaption>
+        </figure>
+
         <h2>Why your usual controls did not fire</h2>
         <p><strong>Integrity pinning.</strong> Subresource Integrity needs a stable file. StepSecurity points out that the snippet changes whenever a team publishes an experiment, so it cannot be pinned to one hash. An experimentation tool is a product whose purpose is to change your page without a deployment. Asking it to also be immutable is a design conflict that no configuration setting resolves.</p>
 
@@ -90,6 +122,35 @@
         <p><strong>Consent banners.</strong> They control when a script runs, not what it contains. Nice to have for your lawyers. Irrelevant here.</p>
 
         <p><strong>Payment iframes.</strong> The one thing that helped. The Register and StepSecurity both note that the skimmer could not read card fields inside cross-origin payment iframes. Pages that used provider-hosted fields leaked far less.</p>
+
+        <figure class="figure" id="fig-opt-controls">
+          <div class="figure-scroll" tabindex="0" role="region" aria-label="Security controls against OPTIMJACK, scrollable">
+    <svg class="fig" viewBox="0 0 600 258" role="img" aria-labelledby="fig-ctl-t fig-ctl-d">
+      <title id="fig-ctl-t">Which controls helped against OPTIMJACK</title>
+      <desc id="fig-ctl-d">Integrity pinning did not help because the snippet changes with every published experiment. A CSP allowlist helped partly, because it blocks attacker hosts but trusts the vendor CDN. Consent banners did not help. Payment iframes helped, because the skimmer could not read cross-origin card fields.</desc>
+      <text class="fig-strong" x="0" y="32">Integrity pinning (SRI)</text>
+      <text class="fig-muted" x="0" y="54">Snippet changes with every published experiment</text>
+      <rect class="fig-box-dash" x="490" y="16" width="100" height="32" rx="16"/>
+      <text class="fig-muted" x="540" y="37" text-anchor="middle">✕ No help</text>
+      <line class="fig-rule" x1="0" y1="66" x2="600" y2="66"/>
+      <text class="fig-strong" x="0" y="94">CSP allowlist</text>
+      <text class="fig-muted" x="0" y="116">Blocks attacker hosts, trusts the vendor CDN</text>
+      <rect class="fig-box-ring" x="490" y="78" width="100" height="32" rx="16"/>
+      <text x="540" y="99" text-anchor="middle">~ Partly</text>
+      <line class="fig-rule" x1="0" y1="128" x2="600" y2="128"/>
+      <text class="fig-strong" x="0" y="156">Consent banner</text>
+      <text class="fig-muted" x="0" y="178">Controls when a script runs, not what it contains</text>
+      <rect class="fig-box-dash" x="490" y="140" width="100" height="32" rx="16"/>
+      <text class="fig-muted" x="540" y="161" text-anchor="middle">✕ No help</text>
+      <line class="fig-rule" x1="0" y1="190" x2="600" y2="190"/>
+      <text class="fig-strong" x="0" y="218">Payment iframes</text>
+      <text class="fig-muted" x="0" y="240">Skimmer could not read cross-origin card fields</text>
+      <rect class="fig-box-hot" x="490" y="202" width="100" height="32" rx="16"/>
+      <text class="fig-on-accent fig-strong" x="540" y="223" text-anchor="middle">✓ Helped</text>
+    </svg>
+          </div>
+          <figcaption>Summary of the four controls discussed above, based on StepSecurity and The Register.</figcaption>
+        </figure>
 
         <h2>My take</h2>
         <p>An A/B test runs on the page it is testing, with the page’s privileges. In this case the winning variant was “steal the card”, and the uplift was, sadly, statistically significant. Behind the cheap joke sits an architectural point: every script you load from another origin runs with the full authority of your origin. Your threat model has to include that vendor’s tenant isolation, sign-up flow and account hygiene, because you have outsourced the integrity of your checkout to them. Unit 42 states the goal well: a compromised vendor script should never be able to touch sensitive user inputs.</p>

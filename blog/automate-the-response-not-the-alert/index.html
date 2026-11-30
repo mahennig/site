@@ -69,6 +69,10 @@
         </p>
       </header>
 
+      <figure class="cover">
+        <img src="../../assets/img/posts/automate-the-response-not-the-alert/cover.webp" alt="A red alert dot joined by a lime-green line that arcs over a human silhouette and runs straight to a closed padlock" width="1200" height="800" decoding="async">
+      </figure>
+
       <div class="prose">
         <p>My <a href="../ai-compressed-the-clock-october-2026/">last article</a> ended with one line I want to unpack: automate the response, not only the alert. Most security automation I see is a very efficient way to create a ticket. The scanner finds something in four seconds, the ticket waits four weeks, and everyone agrees the pipeline is “shift-left”.</p>
 
@@ -78,6 +82,31 @@
         <p>Teams track mean time to detect because the tools report it for free. Few track the time from “we know” to “it is fixed in production”. That number lives in Slack threads, change advisory boards and someone’s vacation calendar.</p>
 
         <p>Split the response into three steps and time each one: <strong>decide</strong> (is this real and does it affect us?), <strong>change</strong> (write the fix or the mitigation) and <strong>ship</strong> (get it through the pipeline). In my experience the change is the shortest step. Deciding and shipping eat the days. Automation should attack those two.</p>
+
+        <figure class="figure" id="fig-auto-gap">
+          <div class="figure-scroll" tabindex="0" role="region" aria-label="Response steps diagram, scrollable">
+    <svg class="fig" viewBox="0 0 600 140" role="img" aria-labelledby="fig-gap-t fig-gap-d">
+      <title id="fig-gap-t">The gap nobody measures</title>
+      <desc id="fig-gap-d">Tools report time to detect for free. The time from knowing to a fix in production splits into decide, change and ship. Deciding and shipping take the days. The change itself is the shortest step.</desc>
+      <rect class="fig-box" x="28" y="30" width="76" height="54" rx="8"/>
+      <text x="66" y="62" text-anchor="middle">Detect</text>
+      <rect class="fig-box-hot" x="108" y="30" width="180" height="54" rx="8"/>
+      <text class="fig-on-accent fig-strong" x="198" y="54" text-anchor="middle">Decide</text>
+      <text class="fig-on-accent fig-sm" x="198" y="72" text-anchor="middle">eats the days</text>
+      <rect class="fig-box" x="292" y="30" width="96" height="54" rx="8"/>
+      <text x="340" y="54" text-anchor="middle">Change</text>
+      <text class="fig-muted fig-sm" x="340" y="72" text-anchor="middle">shortest</text>
+      <rect class="fig-box-hot" x="392" y="30" width="180" height="54" rx="8"/>
+      <text class="fig-on-accent fig-strong" x="482" y="54" text-anchor="middle">Ship</text>
+      <text class="fig-on-accent fig-sm" x="482" y="72" text-anchor="middle">eats the days</text>
+      <path class="fig-leader" d="M28 96 V104 H104 V96"/>
+      <path class="fig-bracket" d="M108 96 V104 H572 V96"/>
+      <text class="fig-muted" x="28" y="128">Tools report this</text>
+      <text x="572" y="128" text-anchor="end">Rarely measured: decide, change, ship</text>
+    </svg>
+          </div>
+          <figcaption>Schematic of the three response steps from the text, plus detection. Segment widths are illustrative, not measured data.</figcaption>
+        </figure>
 
         <h2>Pattern 1: a leaked secret gets revoked, not reported</h2>
         <p>A secret scanner that sends an email is a notification service. The useful version revokes the credential first and asks questions afterwards. Revoking a working key is annoying. An attacker with that key is worse.</p>

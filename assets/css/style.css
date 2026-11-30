@@ -733,6 +733,50 @@ a.project-link:hover::before { transform: scaleX(1); }
   line-height: 1.45;
 }
 
+/* ---------- Article cover image ---------- */
+.cover { margin: 0 0 2.5rem; }
+.cover img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+}
+
+/* ---------- Figures (inline SVG diagrams in articles) ---------- */
+.prose .figure { margin: 2.2rem 0; }
+.figure-scroll {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+}
+.figure-scroll:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.figure svg { width: 100%; min-width: 34rem; height: auto; }
+.figure figcaption {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+/* Colours come from the theme tokens, so diagrams follow dark/light mode. */
+.fig text { fill: var(--fg); font-family: var(--font-mono); font-size: 14px; }
+.fig .fig-sm { font-size: 12px; }
+.fig .fig-strong { font-weight: 600; }
+.fig .fig-muted { fill: var(--muted); }
+.fig .fig-on-accent { fill: var(--on-accent); }
+.fig .fig-axis { stroke: var(--muted); stroke-width: 2; fill: none; }
+.fig .fig-rule { stroke: var(--line); stroke-width: 1; fill: none; }
+.fig .fig-leader { stroke: var(--muted); stroke-width: 1; fill: none; }
+.fig .fig-bracket { stroke: var(--accent-line); stroke-width: 2; fill: none; }
+.fig .fig-node { fill: var(--bg-2); stroke: var(--fg); stroke-width: 2; }
+.fig .fig-node-hot { fill: var(--accent); stroke: var(--accent-line); stroke-width: 2; }
+.fig .fig-box { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.fig .fig-box-hot { fill: var(--accent); stroke: var(--accent-line); stroke-width: 1.5; }
+.fig .fig-box-dash { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.fig .fig-box-ring { fill: none; stroke: var(--accent-line); stroke-width: 2; }
+
 .article-foot {
   display: flex;
   flex-wrap: wrap;
