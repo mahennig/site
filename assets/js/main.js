@@ -186,6 +186,10 @@
 
   /* ---------- Command palette ---------- */
   document.querySelectorAll('.kbd-mod').forEach((el) => { el.textContent = isMac ? '⌘' : 'Ctrl'; });
+  // The accessible name has to contain the visible text, here the shortcut keys.
+  document.querySelectorAll('[data-palette-open] .kbd-keys').forEach((keys) => {
+    if (keys.offsetParent) keys.parentElement.setAttribute('aria-label', `${keys.textContent}, open command menu`);
+  });
 
   const go = (url) => { location.href = url; };
   const openExternal = (url) => { window.open(url, '_blank', 'noopener,noreferrer'); };

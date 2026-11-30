@@ -114,7 +114,7 @@ p { text-wrap: pretty; }
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  padding: .9rem var(--pad);
+  padding: .9rem max(var(--pad), calc((100% - var(--maxw)) / 2 + var(--pad)));
   background: color-mix(in srgb, var(--bg) 78%, transparent);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -171,7 +171,7 @@ p { text-wrap: pretty; }
 .header-actions {
   display: flex;
   align-items: center;
-  gap: .5rem;
+  gap: .75rem;
 }
 
 .kbd-btn,
@@ -380,7 +380,7 @@ kbd {
 .cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: .6rem;
+  gap: .75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -388,7 +388,7 @@ kbd {
 
 .scroll-cue {
   position: absolute;
-  left: var(--pad);
+  left: max(var(--pad), calc((100% - var(--maxw)) / 2 + var(--pad)));
   bottom: 2rem;
   display: flex;
   align-items: center;
@@ -613,7 +613,7 @@ a.project-link:hover::before { transform: scaleX(1); }
 
 /* Breadcrumbs, related, footer note */
 .breadcrumbs { color: var(--muted); font-size: .75rem; }
-.breadcrumbs a { color: var(--muted); text-decoration: none; }
+.breadcrumbs a { display: inline-block; padding-block: .25rem; color: var(--muted); text-underline-offset: .2em; }
 .breadcrumbs a:hover { color: var(--fg); }
 .breadcrumbs span { color: var(--accent-ink); }
 .related { margin-top: 4rem; }
@@ -652,6 +652,8 @@ a.project-link:hover::before { transform: scaleX(1); }
   list-style: none;
 }
 .site-footer a {
+  display: inline-block;
+  padding-block: .25rem;
   color: var(--muted);
   text-decoration: none;
   transition: color .2s;
@@ -901,15 +903,25 @@ a.project-link:hover::before { transform: scaleX(1); }
 
 @media (max-width: 520px) {
   .logo-text { display: none; }
-  .nav { gap: .25rem; }
-  .nav a { padding-inline: .5rem; }
+  .site-header { gap: .5rem; }
+  .nav { gap: 0; }
+  .nav a { padding-inline: .4rem; font-size: .875rem; }
+  .header-actions { gap: .5rem; }
+  .btn { padding-inline: 1rem; }
+  /* compact menu button so the navigation has room */
+  .kbd-btn { width: 2.25rem; padding: 0; }
+  .kbd-keys, .kbd-label { display: none; }
+  .kbd-btn::before {
+    content: "";
+    width: .875rem;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor;
+  }
 }
 
-@media (max-width: 380px) {
-  .site-header { gap: .5rem; padding-inline: .75rem; }
-  .nav { gap: 0; }
-  .nav a { padding-inline: .25rem; font-size: .8125rem; }
-  .kbd-btn { padding-inline: .5rem; }
+@media (max-width: 360px) {
+  .nav a { padding-inline: .2rem; font-size: .8125rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
