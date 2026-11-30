@@ -70,7 +70,7 @@
       </header>
 
       <div class="prose">
-        <p>Between 16 and 17 November 2026, at least 178 organizations served a crypto clipper and a card skimmer from their own websites. None of them had a compromised build server or a poisoned npm package. They had one line of JavaScript pointing at a CDN they trusted. My take: that line is not a dependency. It is remote code execution that you have contractually delegated.</p>
+        <p>Between 16 and 17 November 2026, at least 178 organizations served a crypto clipper and a card skimmer from their own websites. None of them had a compromised build server or a poisoned npm package. They had one line of JavaScript pointing at a CDN they trusted. My take: treat that line as remote code execution that you have contractually delegated.</p>
 
         <h2>What happened</h2>
         <p>According to <a href="https://unit42.paloaltonetworks.com/optimjack-supply-chain-attack/" target="_blank" rel="noopener noreferrer">Palo Alto Networks Unit 42</a>, an attacker exploited a vulnerability in Optimizely’s Web Experimentation platform on 16 November and injected JavaScript into customer accounts. The code sat in the “Project JavaScript” field and was served from Optimizely’s legitimate CDN under Optimizely’s own certificate. <a href="https://www.theregister.com/cyber-crime/2026/11/17/optimizely-hack-turns-worlds-biggest-websites-into-malware-dispensers/5310448" target="_blank" rel="noopener noreferrer">The Register</a> reports that Optimizely put the flaw in its sign-up process. <a href="https://www.stepsecurity.io/blog/optimjack-optimizely-hosted-scripts-crypto-clipper-card-skimmer" target="_blank" rel="noopener noreferrer">StepSecurity</a> relays a later Optimizely statement: the attacker abused the account sign-up flow to impersonate users on targeted customer accounts. Optimizely has not explained how the impersonation worked.</p>
@@ -83,7 +83,7 @@
         <p>Per Helme’s timeline as relayed by StepSecurity, the first injected code appeared in the early hours of 16 November, and the last infected files were cleaned up that evening. Unit 42 says Optimizely patched the flaw and removed the injected code early on 17 November. These do not conflict as much as they look: one describes visible scripts, the other the vendor’s closing of the hole. Optimizely’s own claims, again via StepSecurity, are that it closed the vulnerability within three hours of detecting it, that this was not a credentials breach, and that fewer than 5% of customers were affected. Those are vendor statements. No root-cause analysis has been published as of today, according to StepSecurity.</p>
 
         <h2>Why your usual controls did not fire</h2>
-        <p><strong>Integrity pinning.</strong> Subresource Integrity needs a stable file. StepSecurity points out that the snippet changes whenever a team publishes an experiment, so it cannot be pinned to one hash. An experimentation tool is a product whose purpose is to change your page without a deployment. Asking it to also be immutable is a design conflict, not a configuration gap.</p>
+        <p><strong>Integrity pinning.</strong> Subresource Integrity needs a stable file. StepSecurity points out that the snippet changes whenever a team publishes an experiment, so it cannot be pinned to one hash. An experimentation tool is a product whose purpose is to change your page without a deployment. Asking it to also be immutable is a design conflict that no configuration setting resolves.</p>
 
         <p><strong>CSP, partly.</strong> A host allowlist in <code>script-src</code> blocks the loader’s download from the attacker’s domain, and a <code>connect-src</code> allowlist blocks exfiltration. But Optimizely’s CDN was on the allowlist, because it had to be. StepSecurity also notes that a nonce-based <code>strict-dynamic</code> policy does not stop this loader, since it trusts scripts that a trusted script adds. The very policy style we recommend for modern apps waves the attack through.</p>
 
@@ -92,7 +92,7 @@
         <p><strong>Payment iframes.</strong> The one thing that helped. The Register and StepSecurity both note that the skimmer could not read card fields inside cross-origin payment iframes. Pages that used provider-hosted fields leaked far less.</p>
 
         <h2>My take</h2>
-        <p>An A/B test runs on the page it is testing, with the page’s privileges. In this case the winning variant was “steal the card”, and the uplift was, sadly, statistically significant. The joke is cheap. The architectural point is not: every script you load from another origin runs with the full authority of your origin. Your threat model has to include that vendor’s tenant isolation, sign-up flow and account hygiene, because you have outsourced the integrity of your checkout to them. Unit 42 states the goal well: a compromised vendor script should never be able to touch sensitive user inputs.</p>
+        <p>An A/B test runs on the page it is testing, with the page’s privileges. In this case the winning variant was “steal the card”, and the uplift was, sadly, statistically significant. Behind the cheap joke sits an architectural point: every script you load from another origin runs with the full authority of your origin. Your threat model has to include that vendor’s tenant isolation, sign-up flow and account hygiene, because you have outsourced the integrity of your checkout to them. Unit 42 states the goal well: a compromised vendor script should never be able to touch sensitive user inputs.</p>
 
         <p>For comparison, this site’s CSP is <code>script-src 'self'</code>, and it has no marketing department. I am aware that this is an unfair comparison.</p>
 
@@ -107,7 +107,7 @@
           <li><strong>Hold SaaS vendors to your own bar.</strong> Ask about tenant isolation, sign-up abuse and change auditing before the contract, not after the press release.</li>
         </ul>
 
-        <p>This is the same lesson as in <a href="../ai-compressed-the-clock-october-2026/">my October roundup</a>: the fundamentals did not change, the blast radius did. A single vendor flaw reached banks, broadcasters and airlines in an afternoon, and no one had to touch their code.</p>
+        <p>This is the same lesson as in <a href="../ai-compressed-the-clock-october-2026/">my October roundup</a>: old fundamentals, much larger blast radius. A single vendor flaw reached banks, broadcasters and airlines in an afternoon, and no one had to touch their code.</p>
 
         <p>Corrections and counter-arguments are welcome at <a href="mailto:mail@markushennig.com">mail@markushennig.com</a>.</p>
 

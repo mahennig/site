@@ -14,12 +14,30 @@
   const isMac = /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform || '');
 
   /* ---------- Theme ---------- */
-  function toggleTheme() {
-    const next = doc.dataset.theme === 'light' ? 'dark' : 'light';
-    doc.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch { /* storage unavailable */ }
+  const systemLight = matchMedia('(prefers-color-scheme: light)');
+  const systemTheme = () => (systemLight.matches ? 'light' : 'dark');
+  function applyTheme(theme) {
+    doc.dataset.theme = theme;
     document.dispatchEvent(new CustomEvent('themechange'));
   }
+  // Only a choice that differs from the system is remembered, so switching back follows the system again.
+  function toggleTheme() {
+    const next = doc.dataset.theme === 'light' ? 'dark' : 'light';
+    try {
+      if (next === systemTheme()) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
+    } catch { /* storage unavailable */ }
+    applyTheme(next);
+  }
+  function useSystemTheme() {
+    try { localStorage.removeItem('theme'); } catch { /* storage unavailable */ }
+    applyTheme(systemTheme());
+  }
+  systemLight.addEventListener('change', () => {
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch { /* storage unavailable */ }
+    if (!saved) applyTheme(systemTheme());
+  });
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => btn.addEventListener('click', toggleTheme));
 
   /* ---------- Toast ---------- */
@@ -116,7 +134,7 @@
 
     const readColors = () => {
       const s = getComputedStyle(doc);
-      colors = { dot: s.getPropertyValue('--dot').trim(), accent: s.getPropertyValue('--accent').trim() };
+      colors = { dot: s.getPropertyValue('--dot').trim(), accent: s.getPropertyValue('--accent-line').trim() };
     };
 
     const draw = () => {
@@ -168,6 +186,10 @@
 
   /* ---------- Command palette ---------- */
   document.querySelectorAll('.kbd-mod').forEach((el) => { el.textContent = isMac ? '⌘' : 'Ctrl'; });
+  // The accessible name has to contain the visible text, here the shortcut keys.
+  document.querySelectorAll('[data-palette-open] .kbd-keys').forEach((keys) => {
+    if (keys.offsetParent) keys.parentElement.setAttribute('aria-label', `${keys.textContent}, open command menu`);
+  });
 
   const go = (url) => { location.href = url; };
   const openExternal = (url) => { window.open(url, '_blank', 'noopener,noreferrer'); };
@@ -177,6 +199,7 @@
     { group: 'Navigate', label: 'About', run: () => go(`${root}#about`) },
     { group: 'Navigate', label: 'Projects', run: () => go(`${root}#projects`) },
     { group: 'Navigate', label: 'Writing', run: () => go(`${root}blog/`) },
+    { group: 'Read', label: 'OPTIMJACK: that third-party script is your code', run: () => go(`${root}blog/optimjack-third-party-script-is-your-code/`) },
     { group: 'Read', label: 'Automate the response, not the alert', run: () => go(`${root}blog/automate-the-response-not-the-alert/`) },
     { group: 'Read', label: 'October 2026: AI changed the clock', run: () => go(`${root}blog/ai-compressed-the-clock-october-2026/`) },
     { group: 'Elsewhere', label: 'GitHub', hint: '↗', run: () => openExternal(SITE.github) },
@@ -185,6 +208,7 @@
     { group: 'Actions', label: 'Copy email address', run: copyEmail },
     { group: 'Actions', label: 'Send an email', run: () => go(`mailto:${SITE.email}`) },
     { group: 'Actions', label: 'Toggle light / dark theme', hint: 'T', run: toggleTheme },
+    { group: 'Actions', label: 'Use system theme', run: useSystemTheme },
   ];
 
   const dialog = document.createElement('dialog');

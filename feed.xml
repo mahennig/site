@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Markus Hennig — Writing</title>
-  <subtitle>Occasional notes on software architecture, cybersecurity and cooking.</subtitle>
+  <subtitle>Occasional notes on software architecture and cybersecurity.</subtitle>
   <link href="https://markushennig.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://markushennig.com/blog/" rel="alternate" type="text/html"/>
   <id>https://markushennig.com/</id>

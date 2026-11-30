@@ -72,7 +72,7 @@
       <div class="prose">
         <p>My <a href="../ai-compressed-the-clock-october-2026/">last article</a> ended with one line I want to unpack: automate the response, not only the alert. Most security automation I see is a very efficient way to create a ticket. The scanner finds something in four seconds, the ticket waits four weeks, and everyone agrees the pipeline is “shift-left”.</p>
 
-        <p>If an attacker gets from disclosure to working exploit in a day, your alert latency is not the problem. Your response latency is. This post is about the boring part in between: what actually happens after the red badge appears.</p>
+        <p>If an attacker gets from disclosure to working exploit in a day, the thing to fix is your response latency, far more than your alert latency. This post is about the boring part in between: what actually happens after the red badge appears.</p>
 
         <h2>The gap nobody measures</h2>
         <p>Teams track mean time to detect because the tools report it for free. Few track the time from “we know” to “it is fixed in production”. That number lives in Slack threads, change advisory boards and someone’s vacation calendar.</p>
@@ -82,7 +82,7 @@
         <h2>Pattern 1: a leaked secret gets revoked, not reported</h2>
         <p>A secret scanner that sends an email is a notification service. The useful version revokes the credential first and asks questions afterwards. Revoking a working key is annoying. An attacker with that key is worse.</p>
 
-        <p>This only works if rotation is a machine operation. If replacing a database password means a human edits four config files and restarts three services, you do not have rotation. You have a ceremony. The architecture decisions that make automatic revocation possible:</p>
+        <p>This only works if rotation is a machine operation. If replacing a database password means a human edits four config files and restarts three services, what you call rotation is a ceremony. The architecture decisions that make automatic revocation possible:</p>
         <ul>
           <li><strong>Short-lived credentials by default.</strong> CI pipelines get cloud access via OIDC federation instead of stored keys. A token that expires in an hour is a leak you can mostly ignore.</li>
           <li><strong>One secret store, read at runtime.</strong> Services fetch credentials instead of baking them into images. Rotation then means: write the new value, revoke the old one, done.</li>
@@ -90,9 +90,9 @@
         </ul>
 
         <h2>Pattern 2: a patch gets merged, not triaged</h2>
-        <p>Dependabot and Renovate open pull requests. Humans then ignore them, because there are forty and they all look the same. The fix is not more discipline. The fix is to let the boring ones merge themselves.</p>
+        <p>Dependabot and Renovate open pull requests. Humans then ignore them, because there are forty and they all look the same. More discipline will not help. Letting the boring ones merge themselves will.</p>
 
-        <pre><code>name: dependabot-automerge
+        <pre tabindex="0"><code>name: dependabot-automerge
 on: pull_request
 permissions:
   contents: write
@@ -126,7 +126,7 @@ jobs:
         <h2>Pattern 4: “are we affected?” is a query, not a thread</h2>
         <p>The first question after every big disclosure is whether you run the thing. The usual answer is a Slack thread with fourteen people grepping repositories. Generate an SBOM for every build (CycloneDX or SPDX), store it next to the artifact, and the question becomes a query:</p>
 
-        <pre><code>jq -r --arg n brotli '
+        <pre tabindex="0"><code>jq -r --arg n brotli '
   .metadata.component.name as $svc
   | .components[]? | select(.name == $n)
   | "\($svc)  \(.version)"' sboms/*.cdx.json</code></pre>
@@ -146,7 +146,7 @@ jobs:
         <h2>Where to start on Monday</h2>
         <p>Do not build a platform. Pick the credential you would least like to see on Pastebin and answer one question: can a script revoke and replace it in five minutes, without breaking production? If yes, wire the scanner to that script. If no, you just found your next architecture task.</p>
 
-        <p>Then turn on auto-merge for patch updates in one repository with decent tests, and watch it for a month. Most teams find the scary part was never the merge. It was admitting that nobody read those pull requests anyway.</p>
+        <p>Then turn on auto-merge for patch updates in one repository with decent tests, and watch it for a month. Most teams find that the hardest part is admitting that nobody read those pull requests anyway.</p>
 
         <p>This is my opinion, built on what I have seen work and fail. Counter-arguments are welcome at <a href="mailto:mail@markushennig.com">mail@markushennig.com</a>.</p>
       </div>

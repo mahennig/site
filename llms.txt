@@ -1,6 +1,6 @@
 # Markus Hennig
 
-> Personal website of Markus Hennig, a software architect and cybersecurity expert. He writes occasional, source-linked notes on software architecture, cybersecurity (with a focus on AI and security) and sometimes cooking. Articles are in English.
+> Personal website of Markus Hennig, a software architect and cybersecurity expert. He writes occasional, source-linked notes on software architecture, cybersecurity (with a focus on AI and security). Articles are in English.
 
 Facts about the author: software architect working where architecture and cybersecurity meet; focus areas are software architecture, application security, threat modeling, cloud security, identity and access, and DevSecOps. Contact: mail@markushennig.com
 
