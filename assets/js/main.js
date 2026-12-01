@@ -105,7 +105,7 @@
         rotator.textContent = words[step % words.length];
         rotator.classList.remove('out');
       }, 300);
-    }, 1500);
+    }, 1200);
   }
 
   /* ---------- Scroll reveal ---------- */
@@ -186,6 +186,132 @@
     }
   }
 
+  /* ---------- Travel map ---------- */
+  const mapFigure = document.querySelector('[data-map-src]');
+  if (mapFigure) {
+    const view = mapFigure.querySelector('.travel-map-view');
+    const controls = mapFigure.querySelector('.travel-map-controls');
+    const load = async () => {
+      try {
+        const res = await fetch(mapFigure.dataset.mapSrc);
+        if (!res.ok) return;
+        const parsed = new DOMParser().parseFromString(await res.text(), 'image/svg+xml');
+        const svg = parsed.documentElement;
+        if (svg.nodeName !== 'svg') return;
+        view.replaceChildren(document.importNode(svg, true));
+        setupZoom(view.querySelector('svg'));
+        setupTooltip();
+      } catch { /* the country list below still works */ }
+    };
+
+    // Name, flag and year of the country under the pointer.
+    function setupTooltip() {
+      const tip = document.createElement('div');
+      tip.className = 'map-tip';
+      tip.hidden = true;
+      const root = mapFigure.dataset.mapSrc.replace(/world\.svg$/, '');
+      mapFigure.append(tip);
+      let current = null;
+      const show = (el, x, y) => {
+        if (el !== current) {
+          current = el;
+          tip.replaceChildren();
+          if (el.dataset.flag) {
+            const img = document.createElement('img');
+            img.src = `${root}flags/${el.dataset.flag}.svg`;
+            img.alt = '';
+            img.width = 20;
+            img.height = 15;
+            tip.append(img);
+          }
+          const name = document.createElement('strong');
+          name.textContent = el.dataset.name;
+          tip.append(name);
+          if (el.dataset.year) {
+            const year = document.createElement('span');
+            year.className = 'mono';
+            year.textContent = `since ${el.dataset.year}`;
+            tip.append(year);
+          }
+          tip.classList.toggle('is-visited', el.matches('.is-visited, .country-dot'));
+        }
+        const box = mapFigure.getBoundingClientRect();
+        tip.hidden = false;
+        const left = Math.min(x - box.left + 14, box.width - tip.offsetWidth - 8);
+        const top = y - box.top - tip.offsetHeight - 12;
+        tip.style.translate = `${Math.max(8, left)}px ${top < 8 ? y - box.top + 18 : top}px`;
+      };
+      const hide = () => { current = null; tip.hidden = true; };
+      view.addEventListener('pointermove', (e) => {
+        if (view.classList.contains('is-dragging')) { hide(); return; }
+        const el = e.target.closest('[data-name]');
+        if (el) show(el, e.clientX, e.clientY); else hide();
+      });
+      view.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+      // Touch has no hover: a tap shows the country, a tap elsewhere hides it.
+      view.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'mouse') return;
+        const el = e.target.closest('[data-name]');
+        if (el) show(el, e.clientX, e.clientY); else hide();
+      });
+    }
+
+    function setupZoom(svg) {
+      const [, , W, H] = svg.getAttribute('viewBox').split(' ').map(Number);
+      let box = { x: 0, y: 0, w: W, h: H };
+      const apply = () => {
+        box.w = Math.min(W, Math.max(W / 8, box.w));
+        box.h = box.w * (H / W);
+        box.x = Math.min(W - box.w, Math.max(0, box.x));
+        box.y = Math.min(H - box.h, Math.max(0, box.y));
+        svg.setAttribute('viewBox', `${box.x} ${box.y} ${box.w} ${box.h}`);
+        view.classList.toggle('is-zoomed', box.w < W);
+      };
+      const zoom = (factor) => {
+        const cx = box.x + box.w / 2;
+        const cy = box.y + box.h / 2;
+        box.w *= factor;
+        box.h = box.w * (H / W);
+        box.x = cx - box.w / 2;
+        box.y = cy - box.h / 2;
+        apply();
+      };
+      controls.hidden = false;
+      controls.addEventListener('click', (e) => {
+        const action = e.target.closest('[data-map-zoom]')?.dataset.mapZoom;
+        if (action === 'in') zoom(0.6);
+        else if (action === 'out') zoom(1 / 0.6);
+        else if (action === 'reset') { box = { x: 0, y: 0, w: W, h: H }; apply(); }
+      });
+
+      let drag = null;
+      view.addEventListener('pointerdown', (e) => {
+        if (box.w >= W) return;
+        drag = { x: e.clientX, y: e.clientY, bx: box.x, by: box.y, scale: box.w / view.clientWidth };
+        view.setPointerCapture(e.pointerId);
+        view.classList.add('is-dragging');
+      });
+      view.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        box.x = drag.bx - (e.clientX - drag.x) * drag.scale;
+        box.y = drag.by - (e.clientY - drag.y) * drag.scale;
+        apply();
+      });
+      const stop = () => { drag = null; view.classList.remove('is-dragging'); };
+      view.addEventListener('pointerup', stop);
+      view.addEventListener('pointercancel', stop);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) { io.disconnect(); load(); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(mapFigure);
+    } else {
+      load();
+    }
+  }
+
   /* ---------- Command palette ---------- */
   document.querySelectorAll('.kbd-mod').forEach((el) => { el.textContent = isMac ? '⌘' : 'Ctrl'; });
   // The accessible name has to contain the visible text, here the shortcut keys.
@@ -198,9 +324,9 @@
 
   const commands = [
     { group: 'Navigate', label: 'Home', run: () => go(root) },
-    { group: 'Navigate', label: 'About', run: () => go(`${root}#about`) },
     { group: 'Navigate', label: 'Projects', run: () => go(`${root}#projects`) },
     { group: 'Navigate', label: 'Writing', run: () => go(`${root}blog/`) },
+    { group: 'Navigate', label: 'About', run: () => go(`${root}#about`) },
     { group: 'Read', label: 'OPTIMJACK: that third-party script is your code', run: () => go(`${root}blog/optimjack-third-party-script-is-your-code/`) },
     { group: 'Read', label: 'Automate the response, not the alert', run: () => go(`${root}blog/automate-the-response-not-the-alert/`) },
     { group: 'Read', label: 'October 2026: AI changed the clock', run: () => go(`${root}blog/ai-compressed-the-clock-october-2026/`) },
