@@ -78,7 +78,7 @@
   /* ---------- Hello, fellow source reader ---------- */
   console.log(
     '%c> whoami%c\nMarkus Hennig, secure by design.\n\nThree flags (MH{...}) are hidden on this site. One is in this page\'s source.\nThe other two live where crawlers and security researchers look first.\nFound all three? Mail them to ' + SITE.email + '.',
-    'color:#d7ff3a;background:#0d0d0b;font:600 14px ui-monospace,monospace;padding:4px 8px;',
+    'color:#8ccbff;background:#0d0d0b;font:600 14px ui-monospace,monospace;padding:4px 8px;',
     'font:12px ui-monospace,monospace;'
   );
 

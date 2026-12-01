@@ -17,9 +17,9 @@
   --muted: #8c8a82;
   --line: #26251f;
   --dot: #34332c;
-  --accent: #d7ff3a;
-  --accent-ink: #d7ff3a;
-  --accent-line: #d7ff3a;
+  --accent: #8ccbff;
+  --accent-ink: #8ccbff;
+  --accent-line: #8ccbff;
   --on-accent: #0d0d0b;
   color-scheme: dark;
 }
@@ -31,9 +31,9 @@
   --muted: #69675f;
   --line: #dbd7cb;
   --dot: #cdc9bb;
-  --accent: #d7ff3a;
-  --accent-ink: #4b6a00;
-  --accent-line: #4b6a00;
+  --accent: #8ccbff;
+  --accent-ink: #0a5c94;
+  --accent-line: #0a5c94;
   --on-accent: #171714;
   color-scheme: light;
 }
@@ -245,6 +245,7 @@ kbd {
 
 .link-arrow {
   display: inline-flex;
+  padding-block: .4rem;
   gap: .4rem;
   color: var(--muted);
   text-decoration: none;
@@ -1081,12 +1082,13 @@ a.project-link:hover::before { transform: scaleX(1); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- Reveal ---------- */
-.js .reveal {
+/* Only the hero fades in on load; later sections stay static */
+.js .hero .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity .9s var(--ease), transform .9s var(--ease);
 }
-.js .reveal.in { opacity: 1; transform: none; }
+.js .hero .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
 @media (hover: none) {
@@ -1159,5 +1161,5 @@ a.project-link:hover::before { transform: scaleX(1); }
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-  .js .reveal { opacity: 1; transform: none; }
+  .js .hero .reveal { opacity: 1; transform: none; }
 }
