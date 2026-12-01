@@ -245,6 +245,7 @@ kbd {
 
 .link-arrow {
   display: inline-flex;
+  padding-block: .4rem;
   gap: .4rem;
   color: var(--muted);
   text-decoration: none;
@@ -1089,12 +1090,13 @@ a.project-link:hover::before { transform: scaleX(1); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- Reveal ---------- */
-.js .reveal {
+/* Only the hero fades in on load; later sections stay static */
+.js .hero .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity .9s var(--ease), transform .9s var(--ease);
 }
-.js .reveal.in { opacity: 1; transform: none; }
+.js .hero .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
 @media (hover: none) {
@@ -1166,5 +1168,5 @@ a.project-link:hover::before { transform: scaleX(1); }
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-  .js .reveal { opacity: 1; transform: none; }
+  .js .hero .reveal { opacity: 1; transform: none; }
 }
