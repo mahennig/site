@@ -95,15 +95,17 @@
   const rotator = document.querySelector('.rotator');
   if (rotator && !reduceMotion) {
     const words = rotator.dataset.words.split(',');
-    let i = 0;
-    setInterval(() => {
+    // One round, back to the first word, done in under 5 s (WCAG 2.2.2: no endless motion).
+    let step = 0;
+    const timer = setInterval(() => {
+      step += 1;
+      if (step === words.length) clearInterval(timer);
       rotator.classList.add('out');
       setTimeout(() => {
-        i = (i + 1) % words.length;
-        rotator.textContent = words[i];
+        rotator.textContent = words[step % words.length];
         rotator.classList.remove('out');
       }, 300);
-    }, 2800);
+    }, 1500);
   }
 
   /* ---------- Scroll reveal ---------- */
@@ -207,7 +209,7 @@
     { group: 'Elsewhere', label: 'Source code of this site', hint: '↗', run: () => openExternal(`${SITE.github}/site`) },
     { group: 'Actions', label: 'Copy email address', run: copyEmail },
     { group: 'Actions', label: 'Send an email', run: () => go(`mailto:${SITE.email}`) },
-    { group: 'Actions', label: 'Toggle light / dark theme', hint: 'T', run: toggleTheme },
+    { group: 'Actions', label: 'Toggle light / dark theme', run: toggleTheme },
     { group: 'Actions', label: 'Use system theme', run: useSystemTheme },
   ];
 
@@ -319,9 +321,6 @@
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       dialog.open ? dialog.close() : openPalette();
-      return;
     }
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
-    if (!typing && !dialog.open && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 't') toggleTheme();
   });
 })();
