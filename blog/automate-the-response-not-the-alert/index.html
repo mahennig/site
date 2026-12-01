@@ -29,7 +29,7 @@
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-  <link rel="stylesheet" href="../../assets/css/style.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=4">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://markushennig.com/blog/automate-the-response-not-the-alert/#post", "mainEntityOfPage": "https://markushennig.com/blog/automate-the-response-not-the-alert/", "headline": "Automate the response, not the alert", "description": "Four automation patterns that turn security alerts into fixes: revoke leaked secrets, auto-merge patches, pre-built kill switches and SBOM queries, plus guardrails for the automation itself.", "datePublished": "2026-11-27T15:00:00Z", "dateModified": "2026-12-01T18:00:00Z", "inLanguage": "en", "articleSection": "Cybersecurity", "keywords": ["security automation", "DevSecOps", "incident response", "Dependabot", "SBOM", "secret rotation", "software architecture"], "image": "https://markushennig.com/assets/img/og/automate-the-response-not-the-alert.png", "author": {"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/"}, "publisher": {"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/"}, "isPartOf": {"@id": "https://markushennig.com/blog/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://markushennig.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://markushennig.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Automate the response, not the alert"}]}]}</script>
   <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
   <script src="../../assets/js/theme.js"></script>
@@ -76,6 +76,14 @@
       </figure>
 
       <div class="prose">
+        <aside class="tldr" aria-label="Summary">
+          <p class="mono">In short</p>
+          <ul>
+            <li>In my experience, deciding and shipping eat more time than writing the fix.</li>
+            <li>Automate revocation, patch merges, kill switches and “are we affected?” queries.</li>
+            <li>Give the automation narrow rights, because it is a target too.</li>
+          </ul>
+        </aside>
         <p>My <a href="../ai-compressed-the-clock-october-2026/">last article</a> ended with one line I want to unpack: automate the response, not only the alert. Most security automation I see is a very efficient way to create a ticket. The scanner finds something in four seconds, the ticket waits four weeks, and everyone agrees the pipeline is “shift-left”.</p>
 
         <p>If an attacker gets from disclosure to working exploit in a day, the thing to fix is your response latency, far more than your alert latency. This post is about the boring part in between: what actually happens after the red badge appears.</p>

@@ -29,7 +29,7 @@
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-  <link rel="stylesheet" href="../../assets/css/style.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=4">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://markushennig.com/blog/ai-compressed-the-clock-october-2026/#post", "mainEntityOfPage": "https://markushennig.com/blog/ai-compressed-the-clock-october-2026/", "headline": "October 2026: AI didn’t change the attacks. It changed the clock.", "description": "October 2026: PHP2Shell, Node.js, nginx, a poisoned AI library and autonomous attack agents. Plus Java4Shell, which began in October. What changed, what didn’t, and what to do about it.", "datePublished": "2026-11-27T12:00:00Z", "dateModified": "2026-12-01T18:00:00Z", "inLanguage": "en", "articleSection": "Cybersecurity", "keywords": ["cybersecurity", "AI security", "supply chain security", "PHP2Shell", "LiteLLM", "software architecture"], "image": "https://markushennig.com/assets/img/og/ai-compressed-the-clock-october-2026.png", "author": {"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/"}, "publisher": {"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/"}, "isPartOf": {"@id": "https://markushennig.com/blog/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://markushennig.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://markushennig.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "October 2026: AI didn’t change the attacks. It changed the clock."}]}]}</script>
   <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
   <script src="../../assets/js/theme.js"></script>
@@ -76,6 +76,14 @@
       </figure>
 
       <div class="prose">
+        <aside class="tldr" aria-label="Summary">
+          <p class="mono">In short</p>
+          <ul>
+            <li>The techniques were mostly old. What shrank is the time you have to react.</li>
+            <li>This post covers disclosures from September to November that belong to the same story.</li>
+            <li>Measure patch time in hours for internet-facing systems, and inventory what you bundle.</li>
+          </ul>
+        </aside>
         <p>October 2026 shipped a lot of vulnerabilities, and as usual most came with a name and half of them with a logo. Several involved AI. I read the primary sources instead of the headlines. My take: the techniques were mostly old. What changed is the time you get to react.</p>
 
         <h2>AI found the bugs. Humans still ran the process.</h2>
@@ -127,6 +135,20 @@
         <p>Amazon published findings last week about a campaign from 8 to 10 September. According to the <a href="https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/" target="_blank" rel="noopener noreferrer">AWS Security Blog</a>, an operator gave the open-source agent framework Cairn a list of IP addresses and the goal “obtain shell access”. The agents found and exploited a path traversal flaw in a medical imaging application, 11 minutes from mapping the API to arbitrary file writes. Against a Redis target they burned 16 hours and 148 actions without success. Their advantage was that they never got tired.</p>
 
         <p>Microsoft’s 2026 Digital Defense Report points the same way. Per <a href="https://gcn.com/microsoft-first-autonomous-ransomware-attack/22265/" target="_blank" rel="noopener noreferrer">GCN’s summary</a>, exploitation of public-facing applications rose from 15% to 24% of investigated intrusions, and the median time from discovery to weaponization is well under 24 hours. Microsoft also says complex intrusions still retain meaningful human direction. I find that balance credible.</p>
+
+        <h2>The CVEs at a glance</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table of the CVEs in this article">
+          <table>
+            <thead><tr><th scope="col">Issue</th><th scope="col">Affected</th><th scope="col">Fix</th><th scope="col">Workaround</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">PHP2Shell (CVE-2026-109618, CVE-2026-109619)</th><td>Nearly every PHP version since 5.4</td><td>Releases of 21 Oct</td><td>None covered here</td></tr>
+              <tr><th scope="row">Node.js Brotli (CVE-2026-111497)</th><td>22.x, 24.x, 26.x; 20 and older get no fix</td><td>Releases of 21 Oct</td><td>None</td></tr>
+              <tr><th scope="row">nginx, October round</th><td>Specific configurations only</td><td>See the F5 notice</td><td>Avoid the affected configurations</td></tr>
+              <tr><th scope="row">nginx HTTP/2 (CVE-2026-123633, CVE-2026-123007)</th><td>HTTP/2 enabled, up to 1.31.8</td><td>1.30.7 / 1.31.9</td><td><code>http2 off;</code></td></tr>
+              <tr><th scope="row">Java4Shell (CVE-2026-114938)</th><td>x86-64 with AVX-512 VBMI</td><td>Oracle update of 17 Nov</td><td><code>-XX:-UseBASE64Intrinsics</code></td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <h2>What I would change on Monday</h2>
         <p>This is my opinion, not a finding from any of these reports.</p>

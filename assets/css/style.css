@@ -735,6 +735,44 @@ a.project-link:hover::before { transform: scaleX(1); }
   line-height: 1.45;
 }
 
+/* ---------- Article summary and tables ---------- */
+.prose .tldr {
+  margin: 0 0 2.2rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.prose .tldr p { margin: 0 0 .5rem; color: var(--accent-ink); }
+.prose .tldr ul { margin: 0; padding-left: 1.2rem; }
+.prose .tldr li:last-child { margin: 0; }
+.table-scroll {
+  overflow-x: auto;
+  margin: 0 0 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.table-scroll table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.table-scroll th,
+.table-scroll td {
+  padding: .65rem .8rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.table-scroll thead th { background: var(--bg-2); }
+.table-scroll code { white-space: nowrap; }
+.table-scroll tbody th { font-weight: 500; }
+.table-scroll tbody tr:last-child > * { border-bottom: 0; }
+
 /* ---------- Article cover image ---------- */
 .cover { margin: 0 0 2.5rem; }
 .cover img {
