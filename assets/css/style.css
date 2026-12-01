@@ -17,9 +17,9 @@
   --muted: #8c8a82;
   --line: #26251f;
   --dot: #34332c;
-  --accent: #8ccbff;
-  --accent-ink: #8ccbff;
-  --accent-line: #8ccbff;
+  --accent: #d7ff3a;
+  --accent-ink: #d7ff3a;
+  --accent-line: #d7ff3a;
   --on-accent: #0d0d0b;
   color-scheme: dark;
 }
@@ -31,9 +31,9 @@
   --muted: #69675f;
   --line: #dbd7cb;
   --dot: #cdc9bb;
-  --accent: #8ccbff;
-  --accent-ink: #0a5c94;
-  --accent-line: #0a5c94;
+  --accent: #d7ff3a;
+  --accent-ink: #4b6a00;
+  --accent-line: #4b6a00;
   --on-accent: #171714;
   color-scheme: light;
 }
