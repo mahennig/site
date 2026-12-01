@@ -139,9 +139,11 @@ p { text-wrap: pretty; }
 .logo-mark {
   width: 1.9rem;
   height: 1.9rem;
-  border-radius: 8px;
+  border-radius: 21.875%; /* matches the tile's rx 14 of 64 */
   transition: transform .4s var(--ease);
 }
+/* The tile is nearly the same colour as the dark page: outline it so the mark keeps its shape. */
+[data-theme="dark"] .logo-mark { box-shadow: 0 0 0 1px rgb(255 255 255 / .2); }
 .logo:hover .logo-mark { transform: rotate(-8deg) scale(1.06); }
 .logo-text em {
   font-weight: 400;
@@ -204,6 +206,7 @@ kbd {
   font-size: .75rem;
 }
 .kbd-label { display: none; }
+.kbd-keys { display: inline-flex; gap: .3rem; }
 
 [data-theme="dark"] .icon-moon,
 [data-theme="light"] .icon-sun { display: none; }
@@ -409,7 +412,7 @@ kbd {
 
 /* ---------- Sections ---------- */
 .section {
-  padding-block: clamp(4.5rem, 10vw, 8rem);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
   border-top: 1px solid var(--line);
 }
 
@@ -455,7 +458,8 @@ kbd {
   border-radius: var(--radius);
   background: var(--bg-2);
 }
-.card h3 {
+.card h3,
+.off-clock h3 {
   margin: 0 0 1rem;
   color: var(--muted);
   font-size: .75rem;
@@ -468,7 +472,7 @@ kbd {
   display: flex;
   flex-wrap: wrap;
   gap: .4rem;
-  margin: 0 0 2rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -498,6 +502,12 @@ kbd {
   font-size: .75rem;
 }
 .now dd { margin: 0; font-size: .9375rem; }
+
+/* Hobbies as one row under the About text and Focus card */
+.off-clock { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.off-clock .now { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.off-clock .now div { grid-template-columns: 1fr; gap: .35rem; }
+.off-clock .now dt { padding-top: 0; }
 
 /* About photo */
 .about-photo { margin: 1.5rem 0 0; }
@@ -551,21 +561,36 @@ kbd {
 .world-map .country:hover { fill: var(--muted); }
 .world-map .country.is-visited { fill: var(--accent-line); }
 .world-map .country.is-visited:hover { fill: var(--fg); }
-.world-map .country-dot {
-  fill: var(--accent-line);
-  stroke: var(--bg-2);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
 .travel-map-controls {
   position: absolute;
   right: .75rem;
   bottom: .75rem;
-  display: grid;
-  gap: .4rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 2px 8px rgb(0 0 0 / .08);
+  overflow: hidden;
 }
 .travel-map-controls[hidden] { display: none; }
-.travel-map-controls .icon-btn { background: var(--bg); font-size: 1rem; line-height: 1; }
+.travel-map-controls button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .15s, background-color .15s;
+}
+.travel-map-controls button + button { border-top: 1px solid var(--line); }
+.travel-map-controls button:hover:not(:disabled) { color: var(--fg); background: var(--bg-2); }
+.travel-map-controls button:focus-visible { outline: 2px solid var(--accent-line); outline-offset: -2px; }
+.travel-map-controls button:disabled { opacity: .35; cursor: default; }
+.travel-map-controls svg { width: .95rem; height: .95rem; }
 .travel-legend {
   position: absolute;
   left: .75rem;
@@ -1086,7 +1111,9 @@ a.project-link:hover::before { transform: scaleX(1); }
 }
 
 @media (max-width: 760px) {
-  .travel-map-controls { grid-auto-flow: column; right: .5rem; bottom: .5rem; }
+  .travel-map-controls { flex-direction: row; right: .5rem; bottom: .5rem; }
+  .travel-map-controls button { width: 2.25rem; height: 2.25rem; }
+  .travel-map-controls button + button { border-top: 0; border-left: 1px solid var(--line); }
   .travel-legend { left: .5rem; bottom: .5rem; }
   .about-grid,
   .hero-grid { grid-template-columns: 1fr; }
@@ -1098,6 +1125,8 @@ a.project-link:hover::before { transform: scaleX(1); }
   .post-teaser { grid-column: auto; grid-row: auto; }
   .scroll-cue { display: none; }
   .footer-note { display: block; margin-top: .25rem; }
+  .footer-sep { display: none; }
+  .off-clock .now { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 520px) {

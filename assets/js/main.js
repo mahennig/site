@@ -233,7 +233,7 @@
             year.textContent = `since ${el.dataset.year}`;
             tip.append(year);
           }
-          tip.classList.toggle('is-visited', el.matches('.is-visited, .country-dot'));
+          tip.classList.toggle('is-visited', el.matches('.is-visited'));
         }
         const box = mapFigure.getBoundingClientRect();
         tip.hidden = false;
@@ -266,6 +266,9 @@
         box.y = Math.min(H - box.h, Math.max(0, box.y));
         svg.setAttribute('viewBox', `${box.x} ${box.y} ${box.w} ${box.h}`);
         view.classList.toggle('is-zoomed', box.w < W);
+        controls.querySelector('[data-map-zoom="in"]').disabled = box.w <= W / 8;
+        controls.querySelector('[data-map-zoom="out"]').disabled = box.w >= W;
+        controls.querySelector('[data-map-zoom="reset"]').disabled = box.w >= W;
       };
       const zoom = (factor) => {
         const cx = box.x + box.w / 2;
@@ -277,6 +280,7 @@
         apply();
       };
       controls.hidden = false;
+      apply();
       controls.addEventListener('click', (e) => {
         const action = e.target.closest('[data-map-zoom]')?.dataset.mapZoom;
         if (action === 'in') zoom(0.6);
@@ -316,7 +320,7 @@
   document.querySelectorAll('.kbd-mod').forEach((el) => { el.textContent = isMac ? '⌘' : 'Ctrl'; });
   // The accessible name has to contain the visible text, here the shortcut keys.
   document.querySelectorAll('[data-palette-open] .kbd-keys').forEach((keys) => {
-    if (keys.offsetParent) keys.parentElement.setAttribute('aria-label', `${keys.textContent}, open command menu`);
+    if (keys.offsetParent) keys.parentElement.setAttribute('aria-label', `${[...keys.querySelectorAll('kbd')].map((k) => k.textContent).join(' ')}, open command menu`);
   });
 
   const go = (url) => { location.href = url; };

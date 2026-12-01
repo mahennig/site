@@ -82,7 +82,6 @@ const thin = {
   },
 };
 const path = geoPath(thin).digits(1);
-const area = geoPath(projection);
 
 // Absolute "M x,y L x,y … Z" to relative commands on a 0.1 px grid: about half the size.
 // Rings that thinned down to fewer than three points are dropped.
@@ -125,18 +124,12 @@ const attrs = (name) => {
 };
 
 const shapes = [];
-const dots = [];
 for (const f of features.sort((a, b) => a.properties.name.localeCompare(b.properties.name))) {
   const raw = path(f);
   const d = raw ? compact(raw) : '';
   const name = f.properties.name;
   const isVisited = marked.has(name);
   if (d) shapes.push(`<path class="country${isVisited ? ' is-visited' : ''}"${attrs(name)} d="${d}"/>`);
-  // Tiny visited countries (Vatican, Cayman Islands …) also get a dot so they can be seen.
-  if (isVisited && area.area(f) < 12) {
-    const [x, y] = area.centroid(f);
-    if (Number.isFinite(x)) dots.push(`<circle class="country-dot"${attrs(name)} cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5"/>`);
-  }
 }
 const missingFlags = travel.visited.filter((v) => !v.code || !existsSync(join(flagDir, `${v.code.toLowerCase()}.svg`)));
 if (missingFlags.length) console.warn(`No flag file for: ${missingFlags.map((v) => v.label || v.name).join(', ')}`);
@@ -144,9 +137,6 @@ if (missingFlags.length) console.warn(`No flag file for: ${missingFlags.map((v) 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="world-map" role="img" aria-label="World map, ${visited.size} visited countries highlighted">
 <g class="countries">
 ${shapes.join('\n')}
-</g>
-<g class="dots">
-${dots.join('\n')}
 </g>
 </svg>
 `;
@@ -172,4 +162,4 @@ if (!re.test(html)) {
 }
 const eol = html.includes('\r\n') ? '\r\n' : '\n';
 writeFileSync(indexPath, html.replace(re, block.replace(/\n/g, eol)));
-console.log(`world.svg ${W}x${H}: ${shapes.length} shapes, ${dots.length} dots, ${(svg.length / 1024).toFixed(0)} KB; ${count} visited`);
+console.log(`world.svg ${W}x${H}: ${shapes.length} shapes,${(svg.length / 1024).toFixed(0)} KB; ${count} visited`);

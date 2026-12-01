@@ -27,7 +27,7 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/img/me.webp" imagesrcset="assets/img/me-400.webp 400w, assets/img/me.webp 800w" imagesizes="(max-width: 760px) 7.5rem, 26rem" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/", "image": "https://markushennig.com/assets/img/me.webp", "jobTitle": "Software Architect", "description": "Software architect and cybersecurity expert.", "knowsAbout": ["Software architecture", "Application security", "Threat modeling", "Cloud security", "Identity and access management", "DevSecOps"], "sameAs": ["https://github.com/mahennig", "https://www.linkedin.com/in/markus-hennig-80b301139"]}, {"@type": "WebSite", "@id": "https://markushennig.com/#website", "url": "https://markushennig.com/", "name": "Markus Hennig", "inLanguage": "en", "publisher": {"@id": "https://markushennig.com/#me"}}]}</script>
   <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
   <script src="assets/js/theme.js"></script>
@@ -163,7 +163,7 @@
             <p>My work sits where <strong>software architecture</strong> and <strong>cybersecurity</strong> meet: shaping systems that are robust, easy to reason about and hard to break.</p>
             <p>I love hiking and traveling. The map below shows where that has taken me so far.</p>
           </div>
-          <aside class="card reveal" aria-label="Focus areas and interests">
+          <aside class="card reveal" aria-label="Focus areas">
             <h3>Focus</h3>
             <ul class="tags">
               <li>Software Architecture</li>
@@ -173,14 +173,17 @@
               <li>Identity &amp; Access</li>
               <li>DevSecOps</li>
             </ul>
-            <h3>Off the clock</h3>
-            <dl class="now">
-              <div><dt>Hiking</dt><dd>Trails, summits and the occasional wrong turn.</dd></div>
-              <div><dt>Travel</dt><dd>Collecting countries, see the map below.</dd></div>
-              <div><dt>Cooking</dt><dd>Always trying something new.</dd></div>
-              <div><dt>Gaming</dt><dd>Strategy, story and everything in between.</dd></div>
-            </dl>
           </aside>
+        </div>
+
+        <div class="off-clock reveal">
+          <h3>Off the clock</h3>
+          <dl class="now">
+            <div><dt>Hiking</dt><dd>Trails, summits and the occasional wrong turn.</dd></div>
+            <div><dt>Travel</dt><dd>Collecting countries, see the map below.</dd></div>
+            <div><dt>Cooking</dt><dd>Always trying something new.</dd></div>
+            <div><dt>Gaming</dt><dd>Strategy, story and everything in between.</dd></div>
+          </dl>
         </div>
 
         <div class="travel reveal">
@@ -247,9 +250,9 @@
           <figure class="travel-map" data-map-src="assets/img/world.svg">
             <div class="travel-map-view"></div>
             <div class="travel-map-controls" hidden>
-              <button class="icon-btn" type="button" data-map-zoom="in" aria-label="Zoom in">+</button>
-              <button class="icon-btn" type="button" data-map-zoom="out" aria-label="Zoom out">−</button>
-              <button class="icon-btn" type="button" data-map-zoom="reset" aria-label="Reset map">⟲</button>
+              <button type="button" data-map-zoom="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              <button type="button" data-map-zoom="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <button type="button" data-map-zoom="reset" aria-label="Reset map" title="Reset map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
             </div>
             <figcaption class="travel-legend mono"><span class="legend-visited" aria-hidden="true"></span>Visited country</figcaption>
           </figure>
@@ -260,7 +263,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>© <span data-year>2026</span> Markus Hennig <span class="footer-note mono">· 0 cookies · anonymous analytics · 1 human</span></p>
+      <p>© <span data-year>2026</span> Markus Hennig <span class="footer-note mono"><span class="footer-sep">· </span>0 cookies · anonymous analytics · 1 human</span></p>
       <ul class="footer-links">
         <li><a href="https://github.com/mahennig" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/markus-hennig-80b301139" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
