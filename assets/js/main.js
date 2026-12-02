@@ -331,6 +331,7 @@
     { group: 'Navigate', label: 'Projects', run: () => go(`${root}#projects`) },
     { group: 'Navigate', label: 'Writing', run: () => go(`${root}blog/`) },
     { group: 'Navigate', label: 'About', run: () => go(`${root}#about`) },
+    { group: 'Read', label: 'A checkup for your own website, with a script that can fail', run: () => go(`${root}blog/website-checkup-script-that-can-fail/`) },
     { group: 'Read', label: 'OPTIMJACK: that third-party script is your code', run: () => go(`${root}blog/optimjack-third-party-script-is-your-code/`) },
     { group: 'Read', label: 'Automate the response, not the alert', run: () => go(`${root}blog/automate-the-response-not-the-alert/`) },
     { group: 'Read', label: 'October 2026: AI changed the clock', run: () => go(`${root}blog/ai-compressed-the-clock-october-2026/`) },
