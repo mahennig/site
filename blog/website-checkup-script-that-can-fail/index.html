@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'inline-speculation-rules' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; base-uri 'self'; form-action 'none'">
+  <title>A website checkup script that can fail — Markus Hennig</title>
+  <meta name="description" content="Seventeen yes-or-no checks for a small website, run by a short script. Why the script was broken on purpose first, and what no file can check.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="A checkup for your own website, with a script that can fail">
+  <meta property="og:description" content="17 checks a script can answer for a small website, and one thing no file can promise.">
+  <meta property="og:url" content="https://markushennig.com/blog/website-checkup-script-that-can-fail/">
+  <meta property="og:site_name" content="Markus Hennig">
+  <meta property="article:published_time" content="2026-12-02T12:00:00Z">
+  <meta property="article:author" content="Markus Hennig">
+  <meta property="article:section" content="Cybersecurity">
+  <meta name="twitter:card" content="summary">
+  <meta name="author" content="Markus Hennig">
+  <meta name="theme-color" content="#0d0d0b">
+  <link rel="canonical" href="https://markushennig.com/blog/website-checkup-script-that-can-fail/">
+  <link rel="alternate" type="application/atom+xml" title="Markus Hennig — Writing" href="../../feed.xml">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=7">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://markushennig.com/blog/website-checkup-script-that-can-fail/#post", "mainEntityOfPage": "https://markushennig.com/blog/website-checkup-script-that-can-fail/", "headline": "A checkup for your own website, with a script that can fail", "description": "Seventeen yes-or-no checks for a small website, run by a short script. Why the script was broken on purpose first, and what no file can check.", "datePublished": "2026-12-02T12:00:00Z", "dateModified": "2026-12-02T12:00:00Z", "inLanguage": "en", "articleSection": "Cybersecurity", "keywords": ["website security", "content security policy", "security.txt", "self-audit", "static site"], "author": {"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/"}, "publisher": {"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/"}, "isPartOf": {"@id": "https://markushennig.com/blog/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://markushennig.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://markushennig.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "A checkup for your own website, with a script that can fail"}]}]}</script>
+  <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="../../" aria-label="Markus Hennig — home"><img class="logo-mark" src="../../favicon.svg" alt="" width="30" height="30"><span class="logo-text">Markus <em>Hennig</em></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#projects">Projects</a>
+      <a href="../" aria-current="page">Writing</a>
+      <a href="../../#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="kbd-btn" type="button" data-palette-open aria-label="Open command menu">
+        <span class="kbd-keys"><kbd class="kbd-mod">⌘</kbd><kbd>K</kbd></span>
+        <span class="kbd-label">Menu</span>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <header class="page-head">
+        <nav class="breadcrumbs mono" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Writing</a> / <span>Cybersecurity</span></nav>
+        <h1 class="page-title">A checkup for your own website, with a script that can fail</h1>
+        <p class="article-meta mono">
+          <span>By <a href="../../#about" rel="author">Markus Hennig</a></span>
+          <time datetime="2026-12-02">2 Dec 2026</time>
+          <span>5 min read</span>
+        </p>
+      </header>
+
+      <div class="prose">
+        <aside class="tldr" aria-label="Summary">
+          <p class="mono">In short</p>
+          <ul>
+            <li>A short script answered 17 yes-or-no questions about this site’s files. A result that has never been seen failing proves little, so the script was run against a deliberately broken copy first.</li>
+            <li>Files can check what a page does. They cannot check the extra rules a web host sends along with the page.</li>
+            <li>Ask whoever runs your site to show you a check failing once.</li>
+          </ul>
+        </aside>
+        <p>On 2 December 2026, a script of about 200 lines read all seven pages of this website and answered 17 yes-or-no questions. It said yes 17 times. That result alone tells you very little, because a check that never says no may simply be broken. So the same script then read a copy of the site with faults planted on purpose: code hidden in a page, a link to a missing page, an expired contact file. On that copy, all 17 checks said no.</p>
+
+        <h2>A smoke alarm nobody ever pressed</h2>
+        <p>Imagine a smoke alarm that has been silent for ten years. Either the house is safe or the battery is dead, and you cannot tell which until you press the test button. A security check works the same way. “All green” is only evidence if you have seen the check go red on something that really was wrong. The script is public in the <a href="https://github.com/mahennig/site/blob/main/tools/site_audit.py" target="_blank" rel="noopener noreferrer">repository of this site</a> and needs nothing beyond Python.</p>
+
+        <h2>The 17 questions, in plain words</h2>
+        <p><strong>Does any page carry code of its own?</strong> Browsers can follow a rulebook called a Content Security Policy, or CSP. It tells the browser where code on a page may come from. This site’s rule says: only from this site. According to <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources" target="_blank" rel="noopener noreferrer">MDN</a>, a page with such a rule will by default not run code written directly into the page, and a keyword that switches this off defeats much of the point of having the rule. Six checks confirm that no page has such code, that every page carries the same rule, and that the rule never switches the protection off. An attacker who sneaks a snippet into a page then finds the browser unwilling to run it.</p>
+        <p><strong>Does the site load anything from strangers?</strong> The script lists every outside address used for scripts, styles, images, frames or forms. For this site the list is empty. Code from an outside address becomes your code the moment a page loads it; the <a href="../optimjack-third-party-script-is-your-code/">OPTIMJACK article</a> covers a recent case.</p>
+        <p><strong>Is the housekeeping in order?</strong> Links work, images have text descriptions for screen readers, pages name their language, the sitemap matches the pages. None of this is dramatic. All of it breaks quietly.</p>
+        <p><strong>Is there a note on the door?</strong> A file called <code>security.txt</code> tells someone who finds a problem whom to contact. <a href="https://www.rfc-editor.org/rfc/rfc9116" target="_blank" rel="noopener noreferrer">RFC 9116</a> says the file’s expiry date <q>MUST always be present</q> and advises setting it less than a year ahead. This site’s date was 359 days away on the day of the run.</p>
+
+        <h2>The first run failed, and the script was wrong</h2>
+        <p>On its first run the script reported a missing stylesheet on several pages. The stylesheet exists. The links end in <code>style.css?v=7</code>, a version number that makes browsers fetch a fresh copy, and the script looked for a file with that exact name, question mark included. After the fix it ignored everything after the question mark. A check can be wrong in both directions, green when it should be red and red when it should be green. Only the second kind announces itself.</p>
+
+        <h2>What a file cannot promise</h2>
+        <p>A page can hand the browser its rules from inside the page, with a <code>&lt;meta&gt;</code> tag, a line of invisible page information. A web host can also send rules in the response headers, the envelope the page arrives in. Some rules only work in the envelope. One is <code>frame-ancestors</code>, which decides which other sites may show your page inside theirs. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors" target="_blank" rel="noopener noreferrer">MDN</a> lists it as not supported in the <code>&lt;meta&gt;</code> element, so the script has a check that no page tries.</p>
+        <p>The envelope is the hosting service’s business. In a <a href="https://github.com/orgs/community/discussions/54257" target="_blank" rel="noopener noreferrer">GitHub community thread</a>, a 2023 reply says GitHub Pages did not support custom headers and that a <code>meta</code> tag was the only way; the thread was still open when I read it. A small site on such a host cannot close this door with files alone. Whether the live site gets extra headers from somewhere else is something the script cannot see, and this run did not check it.</p>
+
+        <figure class="figure" id="fig-reach">
+          <div class="figure-scroll" tabindex="0" role="region" aria-label="What the script can and cannot see, scrollable">
+    <svg class="fig" viewBox="0 0 600 200" role="img" aria-labelledby="fig-reach-t fig-reach-d">
+      <title id="fig-reach-t">What the script can see</title>
+      <desc id="fig-reach-d">Three boxes in a row. Your files are read by the script. The hosting service adds response headers and is not seen by the script. The visitor’s browser follows the rules it receives from both.</desc>
+      <rect class="fig-box-hot" x="20" y="40" width="160" height="90" rx="6"/>
+      <text class="fig-on-accent fig-strong" x="100" y="74" text-anchor="middle">Your files</text>
+      <text class="fig-on-accent" x="100" y="98" text-anchor="middle">pages, styles,</text>
+      <text class="fig-on-accent" x="100" y="116" text-anchor="middle">contact note</text>
+      <rect class="fig-box-dash" x="220" y="40" width="160" height="90" rx="6"/>
+      <text class="fig-strong" x="300" y="74" text-anchor="middle">The host</text>
+      <text x="300" y="98" text-anchor="middle">adds headers to</text>
+      <text x="300" y="116" text-anchor="middle">every page</text>
+      <rect class="fig-box" x="420" y="40" width="160" height="90" rx="6"/>
+      <text class="fig-strong" x="500" y="74" text-anchor="middle">Visitor’s browser</text>
+      <text x="500" y="98" text-anchor="middle">follows the rules</text>
+      <text x="500" y="116" text-anchor="middle">it receives</text>
+      <line class="fig-leader" x1="182" y1="85" x2="218" y2="85"/>
+      <path class="fig-leader" d="M212 79 L218 85 L212 91"/>
+      <line class="fig-leader" x1="382" y1="85" x2="418" y2="85"/>
+      <path class="fig-leader" d="M412 79 L418 85 L412 91"/>
+      <text class="fig-muted" x="100" y="158" text-anchor="middle">script reads this</text>
+      <text class="fig-muted" x="300" y="158" text-anchor="middle">script cannot see this</text>
+      <text class="fig-muted" x="500" y="158" text-anchor="middle">where rules take effect</text>
+    </svg>
+          </div>
+          <figcaption>Schematic, not measured. The solid box is what the 17 checks read. The dashed box is outside the repository, so no file check reaches it.</figcaption>
+        </figure>
+
+        <h2>For the technical reader</h2>
+        <ul>
+          <li>Run it with <code>python3 tools/site_audit.py</code>. It uses only the standard library, reads files and exits with code 1 if any check fails, so it fits a CI step. It ran here under Python 3.13.</li>
+          <li>JSON-LD and <code>speculationrules</code> script blocks count as data. Any other inline script fails the first check.</li>
+          <li>The event-handler check flags any attribute starting with <code>on</code>, so it can over-report.</li>
+          <li>The “no third-party hosts” check looks at what pages load. It does not look at what the CSP allows, so an allowance nobody uses passes.</li>
+          <li>Not covered: HTTP response headers, TLS settings, cookies, redirects, and anything a CDN adds in front of the files.</li>
+          <li>Excerpt of this site’s policy: <code>default-src 'self'; style-src 'self'; base-uri 'self'; form-action 'none'</code></li>
+        </ul>
+
+        <h2>What to do next</h2>
+        <p><strong>If you are not a technician:</strong> ask whoever runs your website three questions. Where is the security contact note, and when does it expire? Does the site load anything from other companies? Does the host add protection rules of its own? Then ask them to show you one check failing, so you know it can.</p>
+        <p><strong>If you build or run software:</strong> put a file check like this into your pipeline and break a copy on purpose, one fault per rule. Test the live address separately, because response headers do not exist in your repository. My take, based on the checks above: a green result is worth as much as the number of failures you have seen it catch.</p>
+        <p>Corrections and counter-arguments are welcome at <a href="mailto:mail@markushennig.com">mail@markushennig.com</a>.</p>
+      </div>
+      <aside class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="mono">Read next</h2>
+        <a class="post-link" href="../optimjack-third-party-script-is-your-code/">
+          <time class="post-date mono" datetime="2026-11-28">28 Nov 2026</time>
+          <span class="post-title">OPTIMJACK: that third-party script is your code now.</span>
+          <span class="post-meta mono">Cybersecurity · 5 min</span>
+        </a>
+      </aside>
+      <footer class="article-foot">
+        <a class="link-arrow" href="../">← All writing</a>
+        <a class="link-arrow" href="../../">Home <span aria-hidden="true">→</span></a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Markus Hennig <span class="footer-note mono"><span class="footer-sep">· </span>0 cookies · anonymous analytics · 1 human</span></p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/mahennig" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/markus-hennig-80b301139" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:mail@markushennig.com">Email</a></li>
+        <li><a href="../../privacy/">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
