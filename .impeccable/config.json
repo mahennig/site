@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T21:16:08.421Z",
+        "reason": "Claude triage: .hero-title is roman serif (font-style normal); only the accent word <em>secure</em> is italic, established design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T21:16:08.549Z",
+        "reason": "Claude triage: .section has only border-top and padding-block clamp(3.5rem,7vw,5.5rem); text is inset by .wrap padding var(--pad) and there is no side border or background"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "tools/fixtures/broken-site/page/index.html"
+        ],
+        "createdAt": "2026-12-02T21:21:06.766Z",
+        "reason": "Claude triage: deliberately broken test fixture for tools/site_audit.py (file header says 'Do not fix'); never deployed"
+      }
+    ]
+  }
+}
