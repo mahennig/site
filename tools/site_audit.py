@@ -37,14 +37,17 @@ class Page(HTMLParser):
         self.has_lang = False
         self._tag = None
         self._buf = ""
+        self._inline_type = None  # type of the inline script being read, if any
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         self._tag, self._buf = tag, ""
         if tag == "html" and a.get("lang"):
             self.has_lang = True
-        if tag == "script" and "src" not in a:
-            self.inline_scripts.append(a.get("type", "text/javascript"))
+        if tag == "script":
+            self._inline_type = None if "src" in a else a.get("type", "text/javascript")
+            if self._inline_type:
+                self.inline_scripts.append(self._inline_type)
         if tag == "style":
             self.style_blocks += 1
         if "style" in a:
@@ -71,8 +74,10 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.title = self._buf.strip()
-        if tag == "script" and self.inline_scripts and self.inline_scripts[-1] == "application/ld+json":
+        if tag == "script" and self._inline_type == "application/ld+json":
             self.json_ld.append(self._buf)
+        if tag == "script":
+            self._inline_type = None
         self._tag = None
 
 
@@ -83,7 +88,9 @@ def check(name, ok, detail=""):
     results.append((name, ok, detail))
 
 
-pages = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
+# Skip git data and the deliberately broken test site under tools/.
+pages = sorted(p for p in ROOT.rglob("*.html")
+               if ".git" not in p.relative_to(ROOT).parts and "tools" not in p.relative_to(ROOT).parts)
 parsed = {}
 for p in pages:
     pg = Page()
@@ -174,8 +181,8 @@ urls = set()
 for p in pages:
     if p.name == "404.html":
         continue
-    path = "/" + str(p.parent.relative_to(ROOT)).replace(".", "") + ("/" if p.parent != ROOT else "")
-    urls.add(f"https://{SITE}{path.replace('//', '/')}")
+    sub = p.parent.relative_to(ROOT).as_posix()
+    urls.add(f"https://{SITE}/" + ("" if sub == "." else sub + "/"))
 check("Sitemap and pages match", locs == urls, f"only in sitemap: {sorted(locs - urls)}; only on disk: {sorted(urls - locs)}")
 
 # 10. security.txt: present, has Contact, has a future Expires (RFC 9116: Expires is required).

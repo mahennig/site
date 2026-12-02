@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Deliberately broken test page for tools/site_audit.py. Every check should FAIL on this folder. Do not fix. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-ancestors 'none'">
+  <title>Broken fixture</title>
+  <meta name="description" content="This description is far too long on purpose. It keeps going well past the limit of one hundred and fifty-five characters so that the length check fails as intended.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage",}</script>
+  <script src="https://cdn.example.net/tracker.js"></script>
+</head>
+<body>
+  <p><a href="http://example.org/">plain http link</a></p>
+  <p><a href="https://example.org/" target="_blank">new tab without rel</a></p>
+  <p><a href="does-not-exist/">broken internal link</a></p>
+  <img src="pixel.svg">
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Deliberately expired, for tools/site_audit.py. Do not fix.
+Contact: mailto:security@example.org
+Expires: 2020-01-01T00:00:00.000Z
