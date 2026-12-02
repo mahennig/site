@@ -6,6 +6,7 @@
     email: 'mail@markushennig.com',
     github: 'https://github.com/mahennig',
     linkedin: 'https://www.linkedin.com/in/markus-hennig-80b301139',
+    substack: 'https://substack.com/@markushennig',
   };
 
   const doc = document.documentElement;
@@ -337,6 +338,7 @@
     { group: 'Read', label: 'October 2026: AI changed the clock', run: () => go(`${root}blog/ai-compressed-the-clock-october-2026/`) },
     { group: 'Elsewhere', label: 'GitHub', hint: '↗', run: () => openExternal(SITE.github) },
     { group: 'Elsewhere', label: 'LinkedIn', hint: '↗', run: () => openExternal(SITE.linkedin) },
+    { group: 'Elsewhere', label: 'Substack', hint: '↗', run: () => openExternal(SITE.substack) },
     { group: 'Elsewhere', label: 'Source code of this site', hint: '↗', run: () => openExternal(`${SITE.github}/site`) },
     { group: 'Actions', label: 'Copy email address', run: copyEmail },
     { group: 'Actions', label: 'Send an email', run: () => go(`mailto:${SITE.email}`) },

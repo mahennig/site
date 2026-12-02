@@ -1,7 +1,7 @@
 # Audits the site on every pull request, on pushes to main and once a week
 # (catches an expiring security.txt without any commit).
 # On pushes to main, a green audit is followed by the GitHub Pages deploy.
-# Only the public site goes live: tools/, .github/ and repo files stay out.
+# Only the public site goes live: tools/, .github/, .impeccable/ and repo files stay out.
 name: Site audit
 
 on:
@@ -73,10 +73,12 @@ jobs:
           mkdir _site
           rsync -a \
             --exclude='.git/' --exclude='.github/' --exclude='_site/' \
-            --exclude='tools/' --exclude='README*' --exclude='.nojekyll' \
+            --exclude='tools/' --exclude='.impeccable/' --exclude='README*' --exclude='.nojekyll' \
             ./ _site/
-          # Guard: nothing from tools/ may reach the public site.
-          if [ -e _site/tools ]; then echo "::error::tools/ ended up in the site"; exit 1; fi
+          # Guard: nothing from tools/ or the design-check config may reach the public site.
+          for d in tools .impeccable; do
+            if [ -e "_site/$d" ]; then echo "::error::$d/ ended up in the site"; exit 1; fi
+          done
           test -f _site/index.html
           test -f _site/.well-known/security.txt
           test -f _site/CNAME

@@ -15,7 +15,7 @@
     { "name": "Belize", "code": "bz", "continent": "North America" },
     { "name": "Bosnia and Herz.", "code": "ba", "label": "Bosnia and Herzegovina", "continent": "Europe" },
     { "name": "Bulgaria", "code": "bg", "continent": "Europe" },
-    { "name": "China", "code": "cn", "continent": "Asia" },
+    { "name": "China", "code": "cn", "label": "China (and Hong Kong)", "shapes": ["China", "Hong Kong"], "continent": "Asia" },
     { "name": "Colombia", "code": "co", "continent": "South America" },
     { "name": "Costa Rica", "code": "cr", "continent": "North America" },
     { "name": "Croatia", "code": "hr", "continent": "Europe" },
@@ -59,7 +59,7 @@
     { "name": "Tunisia", "code": "tn", "continent": "Africa" },
     { "name": "Turkey", "code": "tr", "label": "Türkiye", "continent": "Asia" },
     { "name": "United Arab Emirates", "code": "ae", "continent": "Asia" },
-    { "name": "United Kingdom", "code": "ky", "label": "United Kingdom (Cayman Islands)", "shapes": ["Cayman Is."], "continent": "Europe" },
+    { "name": "United Kingdom", "code": "gb", "label": "United Kingdom (and Cayman Islands)", "shapes": ["United Kingdom", "Cayman Is."], "continent": "Europe" },
     { "name": "United States of America", "code": "us", "label": "United States", "continent": "North America" },
     { "name": "Vatican", "code": "va", "label": "Vatican City", "continent": "Europe" }
   ]
