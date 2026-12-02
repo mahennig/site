@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'inline-speculation-rules' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; base-uri 'self'; form-action 'none'">
-  <title>A website checkup script that can fail — Markus Hennig</title>
+  <title>A checkup for your own website, with a script that can fail — Markus Hennig</title>
   <meta name="description" content="Seventeen yes-or-no checks for a small website, run by a short script. Why the script was broken on purpose first, and what no file can check.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="article">
@@ -74,14 +74,14 @@
             <li>Ask whoever runs your site to show you a check failing once.</li>
           </ul>
         </aside>
-        <p>On 2 December 2026, a script of about 200 lines read all seven pages of this website and answered 17 yes-or-no questions. It said yes 17 times. That result alone tells you very little, because a check that never says no may simply be broken. So the same script then read a copy of the site with faults planted on purpose: code hidden in a page, a link to a missing page, an expired contact file. On that copy, all 17 checks said no.</p>
+        <p>On 2 December 2026, a script of about 200 lines read all seven pages this website had before this article and answered 17 yes-or-no questions. It said yes 17 times. That result alone tells you very little, because a check that never says no may simply be broken. So the same script then read a small fake site with at least one fault planted per check: code hidden in a page, a link to a missing page, an expired contact file and fourteen more. On that copy, all 17 checks said no. The fake site sits next to the script, so you can watch it fail yourself.</p>
 
         <h2>A smoke alarm nobody ever pressed</h2>
         <p>Imagine a smoke alarm that has been silent for ten years. Either the house is safe or the battery is dead, and you cannot tell which until you press the test button. A security check works the same way. “All green” is only evidence if you have seen the check go red on something that really was wrong. The script is public in the <a href="https://github.com/mahennig/site/blob/main/tools/site_audit.py" target="_blank" rel="noopener noreferrer">repository of this site</a> and needs nothing beyond Python.</p>
 
         <h2>The 17 questions, in plain words</h2>
-        <p><strong>Does any page carry code of its own?</strong> Browsers can follow a rulebook called a Content Security Policy, or CSP. It tells the browser where code on a page may come from. This site’s rule says: only from this site. According to <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources" target="_blank" rel="noopener noreferrer">MDN</a>, a page with such a rule will by default not run code written directly into the page, and a keyword that switches this off defeats much of the point of having the rule. Six checks confirm that no page has such code, that every page carries the same rule, and that the rule never switches the protection off. An attacker who sneaks a snippet into a page then finds the browser unwilling to run it.</p>
-        <p><strong>Does the site load anything from strangers?</strong> The script lists every outside address used for scripts, styles, images, frames or forms. For this site the list is empty. Code from an outside address becomes your code the moment a page loads it; the <a href="../optimjack-third-party-script-is-your-code/">OPTIMJACK article</a> covers a recent case.</p>
+        <p><strong>Does any page carry code of its own?</strong> Browsers can follow a rulebook called a Content Security Policy, or CSP. It tells the browser where code on a page may come from. This site’s rule says: only from this site, with one exception, Cloudflare’s analytics beacon. According to <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources" target="_blank" rel="noopener noreferrer">MDN</a>, a page with such a rule will by default not run code written directly into the page, and a keyword that switches this off defeats much of the point of having the rule. Six checks confirm that no page has such code, that every page carries the same rule, and that the rule never switches the protection off. An attacker who sneaks a snippet into a page then finds the browser unwilling to run it.</p>
+        <p><strong>Does the site load anything from strangers?</strong> The script lists every outside address used for scripts, styles, images, frames or forms. For this site’s files the list is empty. That sounds cleaner than it is: the analytics beacon is not in any file, Cloudflare inserts it on the way to the visitor. The rule allows it, the files never mention it, and the script cannot see it. Keep that in mind for the next section. Code from an outside address becomes your code the moment a page loads it; the <a href="../optimjack-third-party-script-is-your-code/">OPTIMJACK article</a> covers a recent case.</p>
         <p><strong>Is the housekeeping in order?</strong> Links work, images have text descriptions for screen readers, pages name their language, the sitemap matches the pages. None of this is dramatic. All of it breaks quietly.</p>
         <p><strong>Is there a note on the door?</strong> A file called <code>security.txt</code> tells someone who finds a problem whom to contact. <a href="https://www.rfc-editor.org/rfc/rfc9116" target="_blank" rel="noopener noreferrer">RFC 9116</a> says the file’s expiry date <q>MUST always be present</q> and advises setting it less than a year ahead. This site’s date was 359 days away on the day of the run.</p>
 
@@ -90,7 +90,7 @@
 
         <h2>What a file cannot promise</h2>
         <p>A page can hand the browser its rules from inside the page, with a <code>&lt;meta&gt;</code> tag, a line of invisible page information. A web host can also send rules in the response headers, the envelope the page arrives in. Some rules only work in the envelope. One is <code>frame-ancestors</code>, which decides which other sites may show your page inside theirs. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors" target="_blank" rel="noopener noreferrer">MDN</a> lists it as not supported in the <code>&lt;meta&gt;</code> element, so the script has a check that no page tries.</p>
-        <p>The envelope is the hosting service’s business. In a <a href="https://github.com/orgs/community/discussions/54257" target="_blank" rel="noopener noreferrer">GitHub community thread</a>, a 2023 reply says GitHub Pages did not support custom headers and that a <code>meta</code> tag was the only way; the thread was still open when I read it. A small site on such a host cannot close this door with files alone. Whether the live site gets extra headers from somewhere else is something the script cannot see, and this run did not check it.</p>
+        <p>The envelope is the hosting service’s business. In a <a href="https://github.com/orgs/community/discussions/54257" target="_blank" rel="noopener noreferrer">GitHub community thread</a>, a 2023 reply says GitHub Pages did not support custom headers and that a <code>meta</code> tag was the only way. So files alone cannot close this door. A layer in front of the host can: this site is delivered through Cloudflare, which can add response headers to every page, and already adds a script. That layer is where <code>frame-ancestors</code> and friends belong. It is also exactly the part the script cannot see, so the live address needs its own check.</p>
 
         <figure class="figure" id="fig-reach">
           <div class="figure-scroll" tabindex="0" role="region" aria-label="What the script can and cannot see, scrollable">
@@ -123,12 +123,12 @@
 
         <h2>For the technical reader</h2>
         <ul>
-          <li>Run it with <code>python3 tools/site_audit.py</code>. It uses only the standard library, reads files and exits with code 1 if any check fails, so it fits a CI step. It ran here under Python 3.13.</li>
+          <li>Run it with <code>python3 tools/site_audit.py</code>. Run <code>python3 tools/site_audit.py tools/fixtures/broken-site</code> to watch all 17 checks fail. It uses only the standard library, reads files and exits with code 1 if any check fails, so it fits a CI step. It ran here under Python 3.13.</li>
           <li>JSON-LD and <code>speculationrules</code> script blocks count as data. Any other inline script fails the first check.</li>
           <li>The event-handler check flags any attribute starting with <code>on</code>, so it can over-report.</li>
           <li>The “no third-party hosts” check looks at what pages load. It does not look at what the CSP allows, so an allowance nobody uses passes.</li>
-          <li>Not covered: HTTP response headers, TLS settings, cookies, redirects, and anything a CDN adds in front of the files.</li>
-          <li>Excerpt of this site’s policy: <code>default-src 'self'; style-src 'self'; base-uri 'self'; form-action 'none'</code></li>
+          <li>Not covered: HTTP response headers, TLS settings, cookies, redirects, and anything a CDN adds in front of the files, such as this site’s analytics beacon.</li>
+          <li>Excerpt of this site’s policy: <code>default-src 'self'; script-src 'self' 'inline-speculation-rules' https://static.cloudflareinsights.com; style-src 'self'; base-uri 'self'; form-action 'none'</code></li>
         </ul>
 
         <h2>What to do next</h2>
