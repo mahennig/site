@@ -1,5 +1,7 @@
-# Runs tools/site_audit.py on every pull request, on pushes to main,
-# and once a week (catches an expiring security.txt without any commit).
+# Audits the site on every pull request, on pushes to main and once a week
+# (catches an expiring security.txt without any commit).
+# On pushes to main, a green audit is followed by the GitHub Pages deploy.
+# Only the public site goes live: tools/, .github/ and repo files stay out.
 name: Site audit
 
 on:
@@ -15,7 +17,8 @@ permissions:
 
 concurrency:
   group: site-audit-${{ github.ref }}
-  cancel-in-progress: true
+  # Superseded PR runs may be cancelled; a deploy on main must finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   audit:
@@ -36,6 +39,7 @@ jobs:
 
       - name: Self-test – every check must fail on the broken fixture
         run: |
+          # The FAIL lines below are expected: the fixture is broken on purpose.
           # A crash or a single passing check would also be a non-zero exit,
           # so require the summary line "N checks, N failed" explicitly.
           out=$(python3 tools/site_audit.py tools/fixtures/broken-site || true)
@@ -44,3 +48,45 @@ jobs:
             echo "::error::Not every check failed on the deliberately broken fixture. A check is broken."
             exit 1
           }
+          echo "✅ Self-test passed: every check failed on the broken fixture, as expected."
+
+  deploy:
+    name: deploy
+    needs: audit
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Collect public files
+        run: |
+          mkdir _site
+          rsync -a \
+            --exclude='.git/' --exclude='.github/' --exclude='_site/' \
+            --exclude='tools/' --exclude='README*' --exclude='.nojekyll' \
+            ./ _site/
+          # Guard: nothing from tools/ may reach the public site.
+          if [ -e _site/tools ]; then echo "::error::tools/ ended up in the site"; exit 1; fi
+          test -f _site/index.html
+          test -f _site/.well-known/security.txt
+          test -f _site/CNAME
+          echo "Files to publish: $(find _site -type f | wc -l)"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
