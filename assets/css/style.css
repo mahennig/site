@@ -706,26 +706,6 @@ kbd {
 .post-link--compact .post-title { grid-column: 3; grid-row: 1; }
 .post-link--compact .post-meta { grid-column: 4; grid-row: 1; }
 .post-link--compact .post-teaser { grid-column: 3 / -1; grid-row: 2; }
-.post-preview { display: none; }
-
-@media (hover: hover) and (min-width: 761px) {
-  .post-link--compact:hover .post-preview,
-  .post-link--compact:focus-visible .post-preview {
-    display: block;
-    position: absolute;
-    right: 0;
-    top: 50%;
-    z-index: 5;
-    width: 16rem;
-    padding: .35rem;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--bg);
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-  .post-preview img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
-}
 
 .empty-state {
   max-width: 36rem;
