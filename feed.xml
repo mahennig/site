@@ -5,8 +5,17 @@
   <link href="https://markushennig.com/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://markushennig.com/blog/" rel="alternate" type="text/html"/>
   <id>https://markushennig.com/</id>
-  <updated>2026-12-05T12:00:00Z</updated>
+  <updated>2026-12-10T12:00:00Z</updated>
   <author><name>Markus Hennig</name><uri>https://markushennig.com/</uri></author>
+  <entry>
+    <title>Your 64-bit watermark key counts for 16 bits</title>
+    <link href="https://markushennig.com/blog/watermark-key-16-bits/" rel="alternate" type="text/html"/>
+    <id>https://markushennig.com/blog/watermark-key-16-bits/</id>
+    <published>2026-12-10T12:00:00Z</published>
+    <updated>2026-12-10T12:00:00Z</updated>
+    <category term="AI"/>
+    <summary>One modulo in a popular AI library throws away most of each secret watermark key. A short test, two things it turned up, and how far to trust a hit.</summary>
+  </entry>
   <entry>
     <title>The NSA's post-quantum warning, explained from the padlock up</title>
     <link href="https://markushennig.com/blog/nsa-post-quantum-warning-explained/" rel="alternate" type="text/html"/>

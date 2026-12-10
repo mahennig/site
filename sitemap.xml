@@ -2,11 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://markushennig.com/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://markushennig.com/blog/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://markushennig.com/blog/watermark-key-16-bits/</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://markushennig.com/blog/nsa-post-quantum-warning-explained/</loc>
