@@ -66,7 +66,7 @@
         <p class="article-meta mono">
           <span>By <a href="../../#about" rel="author">Markus Hennig</a></span>
           <time datetime="2026-12-10">10 Dec 2026</time>
-          <span>4 min read</span>
+          <span>5 min read</span>
         </p>
       </header>
 
@@ -79,7 +79,7 @@
             <li>Chrome plans to distrust certificate chains with a P-256 CA key from 15 March 2027. The script below tells you in a second whether your site is on that list.</li>
           </ul>
         </aside>
-        <p>Last weekend the FBI warned about attacks it files under "super intelligence". The reality is more boring and more urgent: open-source tools with a README, built for authorised penetration tests, now do the tedious middle part of a break-in faster than anyone reads the first alert. The same week, AI found many of the 229 bugs Chrome just fixed, and Chrome set a certificate deadline that touches a quarter of the web.</p>
+        <p>Last weekend the FBI warned about attacks it files under "super intelligence". What it describes is more boring and more urgent: open-source tools with a README, built for authorised penetration tests, now do the tedious middle part of a break-in faster than anyone reads the first alert. The same week, AI found many of the 229 bugs Chrome just fixed, and Chrome set a certificate deadline that touches about a quarter of the certificates it trusts.</p>
 
         <h2>Thirteen minutes at an internet provider</h2>
         <p>Microsoft <a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems/" target="_blank" rel="noopener noreferrer">described the intrusion on 1 December</a>. The attackers got command execution through a custom PHP application on a Linux server. They read config files, found database passwords, and about seven minutes in they were querying subscriber records: names, addresses, phone numbers. Within 13 minutes they had web shells on three more servers. When outbound connections were blocked, they built an internal relay instead of giving up.</p>
@@ -112,16 +112,16 @@
         </figure>
 
         <h2>An intern with a to-do list and no lunch break</h2>
-        <p>CISA calls these tools agentic offensive frameworks and <a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html" target="_blank" rel="noopener noreferrer">names five of them</a>: ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. You give one a goal, and it splits the goal into steps, runs tools, reads the output and decides what to try next. ARTEX came out in July for legitimate testing. Criminals used it within weeks, and pulling it from GitHub in October mostly taught everyone where the forks are.</p>
-        <p>No new attack techniques here. What changes is patience and pace. A human skips the "low" finding, the forgotten admin page, the password in a config file. An agent tries all of them and <a href="https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/" target="_blank" rel="noopener noreferrer">chains small misconfigurations</a> until one path ends at administrator rights. Your backlog of medium-severity tickets just became somebody's attack plan.</p>
+        <p>CISA calls these tools agentic offensive frameworks and <a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html" target="_blank" rel="noopener noreferrer">names five of them</a>: ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. You give one a goal, and it splits the goal into steps, runs tools, reads the output and decides what to try next. ARTEX came out in July for legitimate testing, yet <a href="https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex" target="_blank" rel="noopener noreferrer">according to Elastic</a> none of the five checks in its code whether a test is authorised. Criminals used it within weeks, and pulling it from GitHub in October mostly taught everyone where the forks are.</p>
+        <p>The techniques are old. The agents are just more patient and much faster. A human skips the "low" finding, the forgotten admin page, the password in a config file. An agent tries all of them and <a href="https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/" target="_blank" rel="noopener noreferrer">chains small misconfigurations</a> until one path ends at administrator rights. Your backlog of medium-severity tickets just became somebody's attack plan.</p>
 
         <h2>Meanwhile, in your browser</h2>
-        <p>The Chrome 158 update from 1 December fixes 229 security bugs, 21 of them critical. <a href="https://securityonline.info/chrome-158-security-update-cve-2026-141751/" target="_blank" rel="noopener noreferrer">According to SecurityOnline</a>, researchers working with Anthropic's Claude and OpenAI's Codex Security found dozens of the memory bugs. The first critical entry, CVE-2026-141751, sits in Writing Assistance, Chrome's built-in AI writing feature. AI finds the bugs, and AI features add new places for them.</p>
+        <p>The Chrome 158 update from 1 December fixes 229 security bugs, 21 of them critical. <a href="https://securityonline.info/chrome-158-security-update-cve-2026-141751/" target="_blank" rel="noopener noreferrer">According to SecurityOnline</a>, researchers working with Anthropic's Claude and OpenAI's Codex Security found dozens of the memory bugs. The first critical entry, CVE-2026-141751, sits in Writing Assistance, Chrome's built-in AI writing feature, so the AI features are adding bugs of their own.</p>
         <p>Chrome's own agent can now act inside your logged-in sessions, in the US and with your permission. The risk is prompt injection, instructions hidden in a page that the agent obeys. Google checks each planned action with a <a href="https://www.securityweek.com/google-fortifies-chrome-agentic-ai-against-indirect-prompt-injection-attacks/" target="_blank" rel="noopener noreferrer">second model</a> and asks before purchases. The FBI says the same about any AI tool that reads outside content: a human yes before anything sensitive.</p>
 
         <h2>Chrome's March deadline for certificates</h2>
         <p>On 3 December, the Chrome team <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/" target="_blank" rel="noopener noreferrer">announced</a> that from 15 March 2027 Chrome intends to stop trusting certificate authority keys that use ECDSA P-256. A site whose certificate chain runs through such a key gets a full-page warning instead of the page. Chrome counts about 330 intermediate certificates and three roots, behind roughly 25% of the certificates it trusts today.</p>
-        <p>The rule targets the issuers' keys, not your site's own key, which makes it easy to miss. Google Trust Services' WE1 and WE2 intermediates <a href="https://maccus.fr/en/chrome-p-256-certificates/" target="_blank" rel="noopener noreferrer">reportedly use P-256</a>, and Cloudflare's free certificates can come from Google Trust Services. Let's Encrypt's ECDSA chains use P-384 and are not affected. Google does not say P-256 is broken. The timing, one week after the <a href="../nsa-post-quantum-warning-explained/">NSA's warning about AI-found cryptography weaknesses</a>, says enough.</p>
+        <p>The rule targets the issuers' keys, not your site's own key, which makes it easy to miss. Google Trust Services' WE1 and WE2 intermediates <a href="https://maccus.fr/en/chrome-p-256-certificates/" target="_blank" rel="noopener noreferrer">reportedly use P-256</a>, and Cloudflare's free certificates can come from Google Trust Services. Cloudflare also uses SSL.com: the certificate logs for my own site list one from SSL.com's "Cloudflare TLS Issuing ECC CA 4", and that intermediate has a P-256 key too. Its sibling CA 3 <a href="https://dev.to/alanwest/chrome-p-256-certificate-distrust-how-to-check-your-chain-googles-fails-too-160g" target="_blank" rel="noopener noreferrer">reportedly</a> does as well. Let's Encrypt's ECDSA chains use P-384 and are not affected. Google does not say P-256 is broken, but it announced this one week after the <a href="../nsa-post-quantum-warning-explained/">NSA's warning about AI-found cryptography weaknesses</a>.</p>
 
         <h2>Under the hood: check your chain</h2>
         <p>This asks your server for its chain and flags every CA certificate with a P-256 key. It needs only <code>openssl</code>.</p>
@@ -133,6 +133,7 @@ openssl s_client -connect "$host:$port" -servername "$host" -showcerts &lt;/dev/
   awk -v d="$dir" '/BEGIN CERT/{n++; f=d "/" n ".pem"} f{print &gt; f} /END CERT/{close(f); f=""}'
 count=$(ls "$dir" | wc -l)
 [ "$count" -gt 0 ] || { echo "no certificates received from $host"; exit 1; }
+[ "$count" -gt 1 ] || echo "!! Only one certificate arrived: the server sends no intermediates, or antivirus or a proxy is intercepting HTTPS (see the root line)"
 for n in $(seq 1 "$count"); do
   c="$dir/$n.pem"
   key=$(openssl x509 -in "$c" -noout -text | grep -E 'Public-Key|ASN1 OID' | sed 's/^ *//' | tr '\n' ' ')
@@ -144,15 +145,16 @@ for n in $(seq 1 "$count"); do
 done
 echo "Root (not sent by the server): $(openssl x509 -in "$dir/$count.pem" -noout -issuer)"
 rm -r "$dir"</code></pre>
-        <p>I tested it with OpenSSL 3.0 against three local servers with a P-256, a P-384 and an RSA 3072 intermediate. Only the first was flagged. The first version was wrong, by the way: it read only <code>Public-Key: (256 bit)</code> and never saw the curve name. A check should always meet a case that has to fail.</p>
+        <p>I tested it with OpenSSL 3.0 against three local servers with a P-256, a P-384 and an RSA 3072 intermediate. Only the first was flagged. The first version was wrong, by the way: it read only <code>Public-Key: (256 bit)</code> and never saw the curve name. I only noticed because I ran it against a chain it had to flag.</p>
+        <p>Then I ran it against my own site and it showed one certificate, issued by Avast. Its HTTPS scanning replaces every chain with its own, even for localhost, so the script never sees the real one. That is why it now warns when only one certificate arrives. If you get that warning, look at the root line, and turn the scanning off for a minute or run the check from another machine. I tested the new line offline with prepared chains, since my laptop could not reach a real chain anymore.</p>
         <p>Certificate 1 is your own, and a P-256 key there is fine. Servers usually do not send the root, so the last line names it for a separate check. Automatic renewal normally fixes this once your CA has switched. Pinned intermediates and hand-made chain files will not fix themselves. And a certificate issued from a P-256 intermediate on or after 15 December will break in Chrome before it expires.</p>
 
         <h2>My read</h2>
-        <p>The scary part is not "super intelligence". It is that boring items like an exposed admin panel or a token that lives for a year now get used within minutes, not weeks. A defence that waits for someone to read the alert next morning loses that race. I wrote about the fix before: <a href="../automate-the-response-not-the-alert/">automate the response, not the alert</a>. December made it less optional.</p>
+        <p>"Super intelligence" doesn't scare me much. What does is that boring things like an exposed admin panel or a token that lives for a year now get used within minutes instead of weeks. If your defence waits for someone to read the alert next morning, the attacker is done by then. I wrote about the fix before: <a href="../automate-the-response-not-the-alert/">automate the response, not the alert</a>. After December I no longer think of it as optional.</p>
 
         <h2>What to do this week</h2>
         <p><strong>Everyone:</strong> update Chrome and restart it. <code>chrome://settings/help</code> should show 158.0.8127.107 or newer. If you let a browser agent shop or send messages for you, leave the confirmations on.</p>
-        <p><strong>If you run a website:</strong> run the script. If it flags something, ask your CA or host for a chain without P-256, and do it before the holidays rather than in March.</p>
+        <p><strong>If you run a website:</strong> run the script. If it flags something, ask your CA or host for a chain without P-256, and do it before the holidays rather than in March. Chrome does not require a new key for your own certificate yet, but if it is easy to renew it as P-384, do that too.</p>
         <p><strong>If you run systems:</strong> from the FBI and CISA list, swap long-lived machine credentials for short-lived tokens, automate credential revocation and host isolation, and put a human approval in front of any AI tool that reads emails or tickets and can act on them.</p>
         <p>Found a mistake? Send it to <a href="mailto:mail@markushennig.com">mail@markushennig.com</a>.</p>
       </div>
