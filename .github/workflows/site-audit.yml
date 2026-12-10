@@ -26,11 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
@@ -64,7 +64,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -84,17 +84,20 @@ jobs:
           test -f _site/CNAME
           echo "Files to publish: $(find _site -type f | wc -l)"
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
       # The artifact name includes the run attempt: a re-run of a failed deploy
       # stays in the same run, and two artifacts called "github-pages" in one
       # run make deploy-pages fail ("Multiple artifacts named ...").
-      - uses: actions/upload-pages-artifact@v3
+      # Since v4 this action drops dotfiles unless told otherwise, and
+      # .well-known/security.txt must reach the site.
+      - uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages-${{ github.run_attempt }}
           path: _site
+          include-hidden-files: true
 
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
