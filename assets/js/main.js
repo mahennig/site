@@ -332,7 +332,7 @@
     { group: 'Navigate', label: 'Projects', run: () => go(`${root}#projects`) },
     { group: 'Navigate', label: 'Writing', run: () => go(`${root}blog/`) },
     { group: 'Navigate', label: 'About', run: () => go(`${root}#about`) },
-    { group: 'Read', label: 'Your 64-bit watermark key counts for 16 bits', run: () => go(`${root}blog/watermark-key-16-bits/`) },
+    { group: 'Read', label: 'AI now works both sides of the break-in', run: () => go(`${root}blog/ai-works-both-sides-of-the-break-in/`) },
     { group: 'Read', label: 'The NSA\'s post-quantum warning, explained', run: () => go(`${root}blog/nsa-post-quantum-warning-explained/`) },
     { group: 'Read', label: 'A checkup for your own website, with a script that can fail', run: () => go(`${root}blog/website-checkup-script-that-can-fail/`) },
     { group: 'Read', label: 'OPTIMJACK: that third-party script is your code', run: () => go(`${root}blog/optimjack-third-party-script-is-your-code/`) },

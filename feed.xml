@@ -8,13 +8,13 @@
   <updated>2026-12-10T12:00:00Z</updated>
   <author><name>Markus Hennig</name><uri>https://markushennig.com/</uri></author>
   <entry>
-    <title>Your 64-bit watermark key counts for 16 bits</title>
-    <link href="https://markushennig.com/blog/watermark-key-16-bits/" rel="alternate" type="text/html"/>
-    <id>https://markushennig.com/blog/watermark-key-16-bits/</id>
+    <title>AI now works both sides of the break-in</title>
+    <link href="https://markushennig.com/blog/ai-works-both-sides-of-the-break-in/" rel="alternate" type="text/html"/>
+    <id>https://markushennig.com/blog/ai-works-both-sides-of-the-break-in/</id>
     <published>2026-12-10T12:00:00Z</published>
     <updated>2026-12-10T12:00:00Z</updated>
-    <category term="AI"/>
-    <summary>One modulo in a popular AI library throws away most of each secret watermark key. A short test, two things it turned up, and how far to trust a hit.</summary>
+    <category term="Cybersecurity"/>
+    <summary>Attackers bring AI agents, Chrome brings 229 fixes and a certificate deadline. What changed in December, and a script that tells you if your site is affected.</summary>
   </entry>
   <entry>
     <title>The NSA's post-quantum warning, explained from the padlock up</title>
