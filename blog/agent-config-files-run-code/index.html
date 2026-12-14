@@ -13,15 +13,15 @@
   <meta property="og:description" content="Stolen tokens put start-up commands for coding agents into hundreds of repositories. Which files run things, who asks first, and a script that lists them.">
   <meta property="og:url" content="https://markushennig.com/blog/agent-config-files-run-code/">
   <meta property="og:site_name" content="Markus Hennig">
-  <meta property="og:image" content="https://markushennig.com/assets/img/og.png">
+  <meta property="og:image" content="https://markushennig.com/assets/img/posts/agent-config-files-run-code/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Markus Hennig">
+  <meta property="og:image:alt" content="Check what a repository runs before your agent opens it — Markus Hennig">
   <meta property="article:published_time" content="2026-12-14T06:00:00Z">
   <meta property="article:author" content="Markus Hennig">
   <meta property="article:section" content="Cybersecurity">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://markushennig.com/assets/img/og.png">
+  <meta name="twitter:image" content="https://markushennig.com/assets/img/posts/agent-config-files-run-code/og.png">
   <meta name="author" content="Markus Hennig">
   <meta name="theme-color" content="#0d0d0b">
   <link rel="canonical" href="https://markushennig.com/blog/agent-config-files-run-code/">
@@ -30,7 +30,7 @@
   <link rel="icon" href="../../favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <link rel="stylesheet" href="../../assets/css/style.css?v=8">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://markushennig.com/blog/agent-config-files-run-code/#post", "mainEntityOfPage": "https://markushennig.com/blog/agent-config-files-run-code/", "headline": "Check what a repository runs before your agent opens it", "description": "Stolen GitHub tokens planted agent settings in hundreds of repos. Which files start programs, who asks first, and a script that lists them.", "datePublished": "2026-12-14T06:00:00Z", "dateModified": "2026-12-14T06:00:00Z", "inLanguage": "en", "articleSection": "Cybersecurity", "keywords": ["AI coding agents", "agent hooks", "Claude Code", "Gemini CLI", "VS Code tasks", "supply chain"], "image": "https://markushennig.com/assets/img/og.png", "author": {"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/"}, "publisher": {"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/"}, "isPartOf": {"@id": "https://markushennig.com/blog/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://markushennig.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://markushennig.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Check what a repository runs before your agent opens it"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://markushennig.com/blog/agent-config-files-run-code/#post", "mainEntityOfPage": "https://markushennig.com/blog/agent-config-files-run-code/", "headline": "Check what a repository runs before your agent opens it", "description": "Stolen GitHub tokens planted agent settings in hundreds of repos. Which files start programs, who asks first, and a script that lists them.", "datePublished": "2026-12-14T06:00:00Z", "dateModified": "2026-12-14T06:00:00Z", "inLanguage": "en", "articleSection": "Cybersecurity", "keywords": ["AI coding agents", "agent hooks", "Claude Code", "Gemini CLI", "VS Code tasks", "supply chain"], "image": "https://markushennig.com/assets/img/posts/agent-config-files-run-code/og.png", "author": {"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/"}, "publisher": {"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/"}, "isPartOf": {"@id": "https://markushennig.com/blog/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://markushennig.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://markushennig.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Check what a repository runs before your agent opens it"}]}]}</script>
   <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
   <script src="../../assets/js/theme.js"></script>
   <script src="../../assets/js/main.js" defer></script>
@@ -69,6 +69,10 @@
           <span>5 min read</span>
         </p>
       </header>
+
+      <figure class="cover">
+        <img src="../../assets/img/posts/agent-config-files-run-code/cover.webp" alt="A dark folder with a lime-green sticky note, wired to a light switch" width="1200" height="800" decoding="async">
+      </figure>
 
       <div class="prose">
         <aside class="tldr" aria-label="Summary">
