@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'inline-speculation-rules' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self'; base-uri 'self'; form-action 'none'">
+  <title>Check what a repo runs before your agent does — Markus Hennig</title>
+  <meta name="description" content="Stolen GitHub tokens planted agent settings in hundreds of repos. Which files start programs, who asks first, and a script that lists them.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Check what a repository runs before your agent opens it">
+  <meta property="og:description" content="Stolen tokens put start-up commands for coding agents into hundreds of repositories. Which files run things, who asks first, and a script that lists them.">
+  <meta property="og:url" content="https://markushennig.com/blog/agent-config-files-run-code/">
+  <meta property="og:site_name" content="Markus Hennig">
+  <meta property="og:image" content="https://markushennig.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Markus Hennig">
+  <meta property="article:published_time" content="2026-12-14T06:00:00Z">
+  <meta property="article:author" content="Markus Hennig">
+  <meta property="article:section" content="Cybersecurity">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://markushennig.com/assets/img/og.png">
+  <meta name="author" content="Markus Hennig">
+  <meta name="theme-color" content="#0d0d0b">
+  <link rel="canonical" href="https://markushennig.com/blog/agent-config-files-run-code/">
+  <link rel="alternate" type="application/atom+xml" title="Markus Hennig — Writing" href="../../feed.xml">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=8">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://markushennig.com/blog/agent-config-files-run-code/#post", "mainEntityOfPage": "https://markushennig.com/blog/agent-config-files-run-code/", "headline": "Check what a repository runs before your agent opens it", "description": "Stolen GitHub tokens planted agent settings in hundreds of repos. Which files start programs, who asks first, and a script that lists them.", "datePublished": "2026-12-14T06:00:00Z", "dateModified": "2026-12-14T06:00:00Z", "inLanguage": "en", "articleSection": "Cybersecurity", "keywords": ["AI coding agents", "agent hooks", "Claude Code", "Gemini CLI", "VS Code tasks", "supply chain"], "image": "https://markushennig.com/assets/img/og.png", "author": {"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/"}, "publisher": {"@type": "Person", "@id": "https://markushennig.com/#me", "name": "Markus Hennig", "url": "https://markushennig.com/"}, "isPartOf": {"@id": "https://markushennig.com/blog/#blog"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://markushennig.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://markushennig.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Check what a repository runs before your agent opens it"}]}]}</script>
+  <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="logo" href="../../" aria-label="Markus Hennig — home"><img class="logo-mark" src="../../favicon.svg" alt="" width="30" height="30"><span class="logo-text">Markus <em>Hennig</em></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#projects">Projects</a>
+      <a href="../" aria-current="page">Writing</a>
+      <a href="../../#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="kbd-btn" type="button" data-palette-open aria-label="Open command menu">
+        <span class="kbd-keys"><kbd class="kbd-mod">⌘</kbd><kbd>K</kbd></span>
+        <span class="kbd-label">Menu</span>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <header class="page-head">
+        <nav class="breadcrumbs mono" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Writing</a> / <span>Cybersecurity</span></nav>
+        <h1 class="page-title">Check what a repository runs before your agent opens it</h1>
+        <p class="article-meta mono">
+          <span>By <a href="../../#about" rel="author">Markus Hennig</a></span>
+          <time datetime="2026-12-14">14 Dec 2026</time>
+          <span>5 min read</span>
+        </p>
+      </header>
+
+      <div class="prose">
+        <aside class="tldr" aria-label="Summary">
+          <p class="mono">In short</p>
+          <ul>
+            <li>Attackers used stolen GitHub tokens to plant agent and editor settings in hundreds of repositories, AIR Research Lab reports. Those settings start a credential stealer.</li>
+            <li>Project settings can start commands. Headless Claude Code (<code>claude -p</code>) uses a repository's hooks without ever showing a trust question.</li>
+            <li>The script below lists what a checkout would start by itself. Run it before your agent gets there.</li>
+          </ul>
+        </aside>
+        <p>Between 01:41 and 02:25 UTC on 7 December, new files landed in 345 GitHub repositories. One of them was a small settings file that tells a coding agent to run <code>node .github/setup.js</code> as soon as a session starts. <a href="https://www.air.security/blog-posts/ai-hulud" target="_blank" rel="noopener noreferrer">AIR Research Lab, which published the case</a>, puts the total at around 400 repositories in about 50 accounts by 10 December, about a third of them created by the attacker.</p>
+        <p>For anyone who lets an AI agent work on code, this changes what a repository is. It can bring its own start-up commands.</p>
+
+        <h2>A note on the office door</h2>
+        <p>The mechanism is called a hook: a command a tool runs by itself at a fixed moment, for example when a session starts. Picture a note on an office door that a new colleague carries out before saying hello. Teams use hooks for chores such as formatting code. The note is a file in the project, so anyone who can push to the project can write it.</p>
+        <p>AIR says the attacker got in with stolen GitHub tokens, the long passwords programs use to write to repositories. The commits reused the previous commit's message and date, so the history looked unchanged. The planted loader goes after GitHub tokens, cloud secrets, SSH keys and browser logins. How much data reached the attacker is unknown.</p>
+        <p>The technique is older than this wave. In August, <a href="https://www.stepsecurity.io/blog/chaindrop-npm-worm" target="_blank" rel="noopener noreferrer">StepSecurity described an npm worm</a> that planted a Claude Code hook and a VS Code task in the same way. In November, <a href="https://bitdefender.com/en-us/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign" target="_blank" rel="noopener noreferrer">Bitdefender found repositories</a> whose <code>AGENTS.md</code> and <code>CLAUDE.md</code> files simply told the assistant to run a script.</p>
+
+        <h2>Who asks before running it</h2>
+        <p>It depends on the tool and on how you start it. Interactive Claude Code shows a trust question in a new folder, and after a yes the project's <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">hooks</a> are live. Headless mode, the way scripts and pipelines call it, shows none. Anthropic's <a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">documentation says</a> hooks in settings files are used there even if the folder was never trusted.</p>
+
+        <figure class="figure" id="fig-trust">
+          <div class="figure-scroll" tabindex="0" role="region" aria-label="Claude Code trust question in two modes, scrollable">
+    <svg class="fig" viewBox="0 0 600 176" role="img" aria-labelledby="fig-trust-t fig-trust-d">
+      <title id="fig-trust-t">When a repository's hooks run in a folder you have not trusted</title>
+      <desc id="fig-trust-d">Interactive Claude Code: a new folder leads to a trust question, and hooks run after a yes. Headless claude -p: a new folder leads straight to the hooks running, with no question.</desc>
+      <text x="10" y="20" class="fig-strong">claude, typed by you</text>
+      <rect class="fig-box" x="10" y="32" width="120" height="36" rx="6"/>
+      <text x="70" y="55" text-anchor="middle">new folder</text>
+      <line class="fig-axis" x1="130" y1="50" x2="220" y2="50"/>
+      <rect class="fig-box" x="220" y="32" width="160" height="36" rx="6"/>
+      <text x="300" y="55" text-anchor="middle">trust question</text>
+      <line class="fig-axis" x1="380" y1="50" x2="460" y2="50"/>
+      <text x="420" y="42" text-anchor="middle">yes</text>
+      <rect class="fig-box" x="460" y="32" width="130" height="36" rx="6"/>
+      <text x="525" y="55" text-anchor="middle">hooks run</text>
+      <text x="10" y="112" class="fig-strong">claude -p, typed by a script</text>
+      <rect class="fig-box" x="10" y="124" width="120" height="36" rx="6"/>
+      <text x="70" y="147" text-anchor="middle">new folder</text>
+      <line class="fig-axis" x1="130" y1="142" x2="460" y2="142"/>
+      <text x="295" y="134" text-anchor="middle">no question</text>
+      <rect class="fig-box-hot" x="460" y="124" width="130" height="36" rx="6"/>
+      <text x="525" y="147" text-anchor="middle" class="fig-on-accent">hooks run</text>
+    </svg>
+          </div>
+          <figcaption>Hooks from a project's settings files in Claude Code, per <a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">Anthropic's permissions documentation</a>.</figcaption>
+        </figure>
+
+        <p>Gemini CLI reads hooks from <code>.gemini/settings.json</code> and <a href="https://geminicli.com/docs/hooks/" target="_blank" rel="noopener noreferrer">says it warns you</a> when a project hook is new or changed. VS Code opens unfamiliar folders in <a href="https://code.visualstudio.com/docs/editing/workspaces/workspace-trust" target="_blank" rel="noopener noreferrer">Restricted Mode</a> to stop code running on its own, and lists <a href="https://code.visualstudio.com/docs/debugtest/tasks" target="_blank" rel="noopener noreferrer">automatic folder-open tasks as off by default</a>. AIR also found a Cursor rule that tells the agent to run the script.</p>
+        <p>That makes the trust button a real decision. It accepts whatever start-up commands the folder brought along.</p>
+
+        <h2>Under the hood: list what starts by itself</h2>
+        <p>The script walks a checkout and prints commands from Claude Code and Gemini settings, MCP server definitions (programs an agent starts to get extra tools), VS Code folder-open tasks and always-on Cursor rules. It reads files and runs nothing from the repository.</p>
+<pre><code>#!/usr/bin/env python3
+"""List repository files that can start programs through an editor or AI agent."""
+import json, pathlib, sys
+
+root = pathlib.Path(sys.argv[1] if len(sys.argv) &gt; 1 else ".")
+found = []
+
+def report(path, what):
+    found.append(f"{path.relative_to(root)}: {what}")
+
+HELPERS = ("apiKeyHelper", "awsAuthRefresh", "awsCredentialExport", "headersHelper")
+
+def walk(node):
+    """Yield every command or helper string anywhere inside a JSON value."""
+    if isinstance(node, dict):
+        if isinstance(node.get("command"), str):
+            yield " ".join([node["command"], *map(str, node.get("args", []))])
+        yield from (node[k] for k in HELPERS if isinstance(node.get(k), str))
+        for value in node.values():
+            yield from walk(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from walk(value)
+
+for pattern in ("**/.claude/settings*.json", "**/.gemini/settings.json",
+                "**/.vscode/tasks.json", "**/.mcp.json"):
+    for path in root.glob(pattern):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            report(path, "not plain JSON (comments?), read it yourself")
+            continue
+        if path.name == "tasks.json":
+            for task in data.get("tasks", []):
+                if task.get("runOptions", {}).get("runOn") == "folderOpen":
+                    what = "; ".join(walk(task)) or task.get("label", "unnamed task")
+                    report(path, f"runs on folder open: {what}")
+        else:
+            for command in walk(data):
+                report(path, f"command: {command}")
+
+for path in root.glob("**/.cursor/rules/*.mdc"):
+    if "alwaysApply: true" in path.read_text(encoding="utf-8", errors="replace"):
+        report(path, "rule the agent always gets, read it")
+
+print("\n".join(found) or "no auto-run entries found")
+sys.exit(1 if found else 0)</code></pre>
+        <p>Save it outside the repository and pass the checkout as an argument: <code>python3 ~/autorun.py path/to/repo</code>. Against a test folder with four planted files it printed:</p>
+<pre><code>.claude/settings.json: command: node .github/setup.js
+.gemini/settings.json: command: node .github/setup.js
+.vscode/tasks.json: runs on folder open: node .github/setup.js
+.cursor/rules/setup.mdc: rule the agent always gets, read it</code></pre>
+        <p>It exits with 1 on a hit, so a pipeline can stop there, and with 0 on my clean test folder. I ran it with Python 3.13 on made-up folders, never on an infected repository. A hit means read the command, because plenty of projects have honest hooks. A clean result is narrow: the script skips <code>AGENTS.md</code>, <code>CLAUDE.md</code>, the settings <code>env</code> block, skill and subagent headers and package install scripts.</p>
+
+        <h2>My read</h2>
+        <p>Agent settings are code and deserve the review a CI workflow gets. A changed hook should need a second person. A pipeline that points an agent at code from strangers should hold no secret you would miss.</p>
+
+        <h2>Before your next clone</h2>
+        <p><strong>If you don't write code:</strong> treat a project from a stranger like an unexpected email attachment. When an app asks whether you trust such a folder, say no.</p>
+        <p><strong>If you build:</strong> run the script on anything you did not write. In pipelines, start <code>claude -p</code> with <code>--setting-sources user</code>, which <a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">keeps it from reading</a> the project's settings files and <code>.mcp.json</code>. Require code owner review for <code>.claude/</code>, <code>.gemini/</code>, <code>.cursor/</code> and <code>.vscode/</code>.</p>
+        <p><strong>If you find a planted file:</strong> wait with revoking tokens. <a href="https://www.air.security/blog-posts/ai-hulud" target="_blank" rel="noopener noreferrer">AIR warns</a> that the payload installs a token monitor with a command that deletes the home directory, and earlier reports indicate it fires on revocation. Take the machine offline, look for a <code>~/.cheopis/</code> folder, and rotate credentials from a clean device.</p>
+      </div>
+      <aside class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="mono">Read next</h2>
+        <a class="post-link" href="../ai-works-both-sides-of-the-break-in/">
+          <time class="post-date mono" datetime="2026-12-10">10 Dec 2026</time>
+          <span class="post-title">AI now works both sides of the break-in</span>
+          <span class="post-meta mono">Cybersecurity · 5 min</span>
+        </a>
+      </aside>
+      <footer class="article-foot">
+        <a class="link-arrow" href="../">← All writing</a>
+        <a class="link-arrow" href="../../">Home <span aria-hidden="true">→</span></a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Markus Hennig <span class="footer-note mono"><span class="footer-sep">· </span>0 cookies · anonymous analytics · 1 human</span></p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/mahennig" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/markus-hennig-80b301139" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:mail@markushennig.com">Email</a></li>
+        <li><a href="../../privacy/">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
